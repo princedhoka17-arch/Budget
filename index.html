@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>ProBudget 2025</title>
+<link href="ProBudget%202025_files/css2.css" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0D1117;--s1:#161B22;--s2:#1C2330;--s3:#232D3F;--bd:#2A3444;--gold:#D4A853;--gold2:#F0C97A;--green:#2ECC8F;--red:#E8526A;--blue:#4EAEE8;--pur:#A47CE8;--ora:#E89A4E;--tx:#EDF2F7;--tx2:#A0AEC0;--tx3:#718096;--r:16px;--navh:72px;--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px)}
+[data-theme=light]{--bg:#F0EBE0;--s1:#FFFFFF;--s2:#F7F2E8;--s3:#EDE5D5;--bd:#E0D5C0;--tx:#1A140A;--tx2:#6B5E48;--tx3:#9C8E7A}
+[data-theme=ocean]{--bg:#06111F;--s1:#0B1E35;--s2:#0F2845;--s3:#132F52;--bd:#163558;--gold:#00C4E8;--gold2:#40D4F0;--green:#00E5A0;--red:#FF4D6D}
+[data-theme=forest]{--bg:#071410;--s1:#0E2018;--s2:#142A1F;--s3:#1A3326;--bd:#1C3827;--gold:#6DC882;--gold2:#90D89A;--green:#4CAF60}
+[data-theme=rose]{--bg:#170D12;--s1:#22101A;--s2:#2D1522;--s3:#381A28;--bd:#3D1E2E;--gold:#E891A8;--gold2:#F5B4C5;--green:#7ECFA0}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--tx);font-family:'Sora',sans-serif;font-size:14px;display:flex;flex-direction:column;transition:background .3s,color .3s}
+/* SPLASH */
+#splash{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;flex-direction:column;align-items:center;padding:50px 20px 30px;overflow-y:auto;transition:opacity .5s,transform .5s}
+#splash.hide{opacity:0;transform:scale(1.04);pointer-events:none}
+.orb{width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,var(--gold)60,transparent 70%);position:fixed;top:-90px;left:50%;transform:translateX(-50%);filter:blur(55px);opacity:.35;animation:pulse 4s ease-in-out infinite;pointer-events:none}
+@keyframes pulse{0%,100%{opacity:.3;transform:translateX(-50%) scale(1)}50%{opacity:.55;transform:translateX(-50%) scale(1.2)}}
+.sp-logo{font-family:'Playfair Display',serif;font-size:60px;font-weight:900;text-align:center;line-height:1;margin-bottom:6px;position:relative;z-index:1}
+.sp-logo em{color:var(--gold);font-style:italic}
+.sp-tag{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--tx3);margin-bottom:28px}
+.sp-card{background:var(--s1);border:1px solid var(--bd);border-radius:20px;padding:20px;width:100%;max-width:420px;margin-bottom:14px}
+.sp-lbl{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.frow{margin-bottom:12px}
+.frow:last-child{margin-bottom:0}
+.flbl{font-size:11px;color:var(--tx2);margin-bottom:6px}
+.finp{width:100%;background:var(--s2);border:1.5px solid var(--bd);color:var(--tx);font-family:'Sora',sans-serif;font-size:16px;padding:13px 15px;border-radius:12px;outline:none;transition:border-color .2s}
+.finp:focus{border-color:var(--gold)}
+.fsel{width:100%;background:var(--s2);border:1.5px solid var(--bd);color:var(--tx);font-family:'Sora',sans-serif;font-size:15px;padding:13px 15px;border-radius:12px;outline:none;-webkit-appearance:none;cursor:pointer}
+.tc-row{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.tc{height:46px;border-radius:10px;cursor:pointer;border:2px solid transparent;transition:all .2s;-webkit-tap-highlight-color:transparent}
+.tc.on{border-color:#fff;box-shadow:0 0 0 1px var(--gold)}
+.sp-btn{width:100%;max-width:420px;background:var(--gold);color:#0D1117;border:none;padding:17px;font-family:'Sora',sans-serif;font-size:15px;font-weight:800;letter-spacing:1px;border-radius:14px;cursor:pointer;transition:all .2s;margin-bottom:16px}
+.sp-btn:active{transform:scale(.97)}
+.sp-feats{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;max-width:380px}
+.sf{font-size:10px;color:var(--tx3);background:var(--s1);border:1px solid var(--bd);padding:5px 10px;border-radius:99px}
+/* APP */
+#app{display:flex;flex-direction:column;height:100%;opacity:0;transition:opacity .4s;overflow:hidden}
+#app.show{opacity:1}
+/* TOPBAR */
+.topbar{background:var(--s1);border-bottom:1px solid var(--bd);padding:calc(12px + var(--st)) 16px 12px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.tb-l{display:flex;flex-direction:column}
+.tb-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:900}
+.tb-title em{color:var(--gold);font-style:italic}
+.tb-sub{font-size:10px;color:var(--tx3);margin-top:2px}
+.tb-r{display:flex;align-items:center;gap:8px}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#0D1117;cursor:pointer;transition:transform .2s;flex-shrink:0}
+.avatar:active{transform:scale(.9)}
+/* MONTH STRIP */
+.mstrip{display:flex;overflow-x:auto;background:var(--s1);border-bottom:1px solid var(--bd);padding:0 10px;flex-shrink:0;scrollbar-width:none}
+.mstrip::-webkit-scrollbar{display:none}
+.mo{background:none;border:none;border-bottom:2px solid transparent;color:var(--tx3);font-family:'Sora',sans-serif;font-size:11px;font-weight:600;padding:9px 10px;cursor:pointer;white-space:nowrap;transition:all .15s;flex-shrink:0}
+.mo.on{color:var(--gold);border-bottom-color:var(--gold)}
+/* SCROLL */
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding-bottom:calc(var(--navh) + var(--sb) + 20px)}
+.pg{display:none;padding:14px}
+.pg.on{display:block;animation:fu .25s ease}
+@keyframes fu{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+/* BOTTOM NAV */
+.bnav{position:fixed;bottom:0;left:0;right:0;height:calc(var(--navh) + var(--sb));background:var(--s1);border-top:1px solid var(--bd);display:flex;align-items:flex-start;padding-top:8px;z-index:100;padding-bottom:var(--sb)}
+.ni{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 2px;-webkit-tap-highlight-color:transparent}
+.ni .ico{font-size:22px;transition:transform .2s}
+.ni .nlbl{font-size:9px;color:var(--tx3);font-weight:500}
+.ni.on .nlbl{color:var(--gold);font-weight:700}
+.ni.on .ico{transform:translateY(-2px)}
+.npip{width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:0}
+.ni.on .npip{opacity:1}
+/* SHEET */
+.sovlay{position:fixed;inset:0;background:#00000099;z-index:300;display:none;align-items:flex-end}
+.sovlay.on{display:flex}
+.sheet{background:var(--s1);border-radius:24px 24px 0 0;padding:16px 18px calc(20px + var(--sb));width:100%;max-height:88vh;overflow-y:auto}
+.shandle{width:40px;height:4px;border-radius:2px;background:var(--bd);margin:0 auto 18px}
+.shtitle{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin-bottom:20px}
+.shtitle em{color:var(--gold);font-style:italic}
+/* CARDS */
+.card{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.chd{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--tx3);margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.chd .ctr{font-size:12px;color:var(--gold);letter-spacing:0;text-transform:none;font-weight:700}
+/* STATS */
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.scard{background:var(--s1);border:1px solid var(--bd);border-radius:14px;padding:15px;position:relative;overflow:hidden}
+.scard::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.cg::before{background:var(--green)}.cr::before{background:var(--red)}.cy::before{background:var(--gold)}.cb::before{background:var(--blue)}
+.sico{font-size:22px;margin-bottom:8px}
+.slbl{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--tx3);margin-bottom:4px}
+.sval{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;line-height:1;word-break:break-all}
+.ssub{font-size:10px;color:var(--tx3);margin-top:4px}
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--s1),var(--s2));border:1px solid var(--bd);border-radius:20px;padding:20px;margin-bottom:14px;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;top:-50px;right:-50px;width:150px;height:150px;border-radius:50%;background:var(--gold);opacity:.05}
+.hlbl{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--tx3);margin-bottom:6px}
+.hamt{font-family:'Playfair Display',serif;font-size:44px;font-weight:900;color:var(--gold);line-height:1;margin-bottom:4px}
+.hsub{font-size:11px;color:var(--tx2)}
+.hrow{display:flex;margin-top:16px;padding-top:14px;border-top:1px solid var(--bd)}
+.hmini{flex:1;text-align:center}
+.hmini .hv{font-family:'Playfair Display',serif;font-size:20px;font-weight:700}
+.hmini .hl{font-size:9px;color:var(--tx3);letter-spacing:1px;text-transform:uppercase;margin-top:3px}
+.hdiv{width:1px;background:var(--bd);flex-shrink:0}
+/* INPUTS */
+.field{margin-bottom:13px}
+.field label{display:block;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--tx3);margin-bottom:7px;font-weight:600}
+.iw{position:relative}
+.isym{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:16px;font-weight:700;pointer-events:none}
+.inp{width:100%;padding:14px 14px 14px 34px;background:var(--s2);color:var(--tx);border:1.5px solid var(--bd);border-radius:12px;font-family:'Sora',sans-serif;font-size:16px;outline:none;transition:border-color .2s;-webkit-appearance:none}
+.inp:focus{border-color:var(--gold)}
+.inp::placeholder{color:var(--tx3);opacity:.4}
+.inp.big{font-size:30px;font-family:'Playfair Display',serif;font-weight:700;padding:16px 16px 16px 42px}
+.isym.bigs{font-size:22px}
+.selinp{width:100%;background:var(--s2);border:1.5px solid var(--bd);color:var(--tx);font-family:'Sora',sans-serif;font-size:15px;padding:14px 16px;border-radius:12px;outline:none;-webkit-appearance:none;cursor:pointer}
+/* PROGRESS */
+.pb{margin-bottom:13px}
+.pbh{display:flex;justify-content:space-between;font-size:12px;margin-bottom:7px}
+.pbl{color:var(--tx2)}.pbv{font-weight:700}
+.pbt{background:var(--s3);border-radius:99px;height:8px;overflow:hidden}
+.pbf{height:100%;border-radius:99px;transition:width .5s ease}
+/* CAT */
+.crow{display:flex;align-items:center;gap:10px;background:var(--s2);border:1.5px solid var(--bd);border-radius:12px;padding:12px 14px;margin-bottom:8px;transition:border-color .2s}
+.crow:focus-within{border-color:var(--gold)66}
+.cico{font-size:20px;width:28px;text-align:center;flex-shrink:0}
+.cbody{flex:1;min-width:0}
+.cnm{font-size:13px;font-weight:600}
+.ctp{font-size:9px;color:var(--tx3);letter-spacing:1px;text-transform:uppercase}
+.cmtrack{height:3px;background:var(--bd);border-radius:99px;margin-top:5px;overflow:hidden}
+.cmfill{height:100%;border-radius:99px;transition:width .3s}
+.cinp{background:none;border:none;color:var(--tx);font-family:'Sora',sans-serif;font-size:18px;font-weight:700;width:90px;text-align:right;outline:none;flex-shrink:0;-webkit-appearance:none}
+.cinp::placeholder{color:var(--tx3);opacity:.25}
+/* GOAL */
+.gcard{background:var(--s2);border:1.5px solid var(--bd);border-radius:16px;padding:18px;margin-bottom:12px}
+.gtop{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.gemoji{background:none;border:none;color:var(--tx);font-size:26px;width:38px;outline:none;text-align:center}
+.gname{flex:1;background:none;border:none;color:var(--tx);font-family:'Sora',sans-serif;font-size:15px;font-weight:700;outline:none;min-width:0}
+.gbadge{font-size:11px;font-weight:700;padding:4px 12px;border-radius:99px;flex-shrink:0}
+.gtrack{height:8px;background:var(--s3);border-radius:99px;overflow:hidden;margin-bottom:14px}
+.gfill{height:100%;border-radius:99px;transition:width .5s}
+.gnums{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.gf label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--tx3);display:block;margin-bottom:5px}
+.gf input{width:100%;background:var(--s1);border:1.5px solid var(--bd);color:var(--tx);font-family:'Sora',sans-serif;font-size:16px;font-weight:700;padding:10px 12px;border-radius:10px;outline:none;-webkit-appearance:none;transition:border-color .2s}
+.gf input:focus{border-color:var(--gold)}
+.gdate{width:100%;background:var(--s1);border:1.5px solid var(--bd);color:var(--tx);font-family:'Sora',sans-serif;font-size:14px;padding:10px 12px;border-radius:10px;outline:none;margin-bottom:10px;transition:border-color .2s}
+.gdate:focus{border-color:var(--gold)}
+.ghint{font-size:11px;color:var(--tx3);font-style:italic}
+.delbtn{background:var(--s3);border:none;color:var(--tx3);width:32px;height:32px;border-radius:8px;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;-webkit-tap-highlight-color:transparent}
+.delbtn:active{background:var(--red)33;color:var(--red)}
+.addbtn{width:100%;padding:16px;background:none;border:2px dashed var(--bd);border-radius:14px;color:var(--tx3);font-family:'Sora',sans-serif;font-size:13px;font-weight:600;cursor:pointer;margin-bottom:14px;-webkit-tap-highlight-color:transparent}
+.addbtn:active{border-color:var(--gold);color:var(--gold)}
+/* DEBT */
+.dcard{background:var(--s2);border:1.5px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:12px}
+.dhead{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.dname{flex:1;background:none;border:none;color:var(--tx);font-family:'Sora',sans-serif;font-size:15px;font-weight:700;outline:none}
+.dtsel{background:var(--s1);border:1px solid var(--bd);color:var(--tx3);font-family:'Sora',sans-serif;font-size:10px;padding:5px 8px;border-radius:6px;outline:none}
+.dfields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.dfield label{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--tx3);display:block;margin-bottom:4px}
+.dfield input{width:100%;background:var(--s1);border:1.5px solid var(--bd);color:var(--tx);font-family:'Sora',sans-serif;font-size:15px;font-weight:600;padding:10px 12px;border-radius:9px;outline:none;-webkit-appearance:none;transition:border-color .2s}
+.dfield input:focus{border-color:var(--gold)}
+.dbt{height:6px;background:var(--s3);border-radius:99px;overflow:hidden;margin-bottom:6px}
+.dbf{height:100%;background:var(--red);border-radius:99px;transition:width .4s}
+.dmeta{display:flex;justify-content:space-between;font-size:10px;color:var(--tx3)}
+/* NW */
+.nwrow{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.nwname{flex:1;background:var(--s2);border:1.5px solid var(--bd);color:var(--tx);font-family:'Sora',sans-serif;font-size:13px;padding:10px 12px;border-radius:9px;outline:none;transition:border-color .2s}
+.nwval{width:100px;background:var(--s2);border:1.5px solid var(--bd);color:var(--tx);font-family:'Sora',sans-serif;font-size:13px;font-weight:700;padding:10px 12px;border-radius:9px;outline:none;text-align:right;-webkit-appearance:none;transition:border-color .2s}
+.nwname:focus,.nwval:focus{border-color:var(--gold)}
+.nwaddbtn{background:none;border:none;color:var(--gold);font-size:12px;font-family:'Sora',sans-serif;font-weight:700;cursor:pointer;padding:4px 0;margin-bottom:8px;display:block}
+.nwseclbl{font-size:9px;letter-spacing:3px;text-transform:uppercase;padding:10px 0 8px;border-bottom:1px solid var(--bd);margin-bottom:10px}
+.nwtotrow{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--bd);margin-top:4px}
+.nwtotval{font-family:'Playfair Display',serif;font-size:22px;font-weight:700}
+.nwnetbox{background:var(--s2);border:1px solid var(--bd);border-radius:14px;padding:20px;text-align:center;margin-top:14px}
+.nwnetlbl{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--tx3);margin-bottom:8px}
+.nwnetval{font-family:'Playfair Display',serif;font-size:38px;font-weight:900}
+/* BILLS */
+.brow{display:flex;align-items:center;gap:10px;background:var(--s2);border:1.5px solid var(--bd);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.bday{width:36px;height:36px;background:var(--gold);color:#0D1117;border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:16px;font-weight:900;flex-shrink:0}
+.bbody{flex:1;min-width:0}
+.bname{width:100%;background:none;border:none;color:var(--tx);font-family:'Sora',sans-serif;font-size:13px;font-weight:600;outline:none;margin-bottom:3px}
+.bfsel{background:none;border:none;color:var(--tx3);font-family:'Sora',sans-serif;font-size:10px;outline:none;cursor:pointer}
+.bright{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0}
+.bamt{background:none;border:none;color:var(--gold);font-family:'Sora',sans-serif;font-size:16px;font-weight:700;width:80px;text-align:right;outline:none;-webkit-appearance:none}
+.bchk{width:22px;height:22px;accent-color:var(--green);cursor:pointer}
+/* STREAMS */
+.stcard{background:var(--s2);border:1.5px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:12px}
+.sthead{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.stemoji{background:none;border:none;font-size:26px;width:38px;outline:none;text-align:center}
+.stname{flex:1;background:none;border:none;color:var(--tx);font-family:'Sora',sans-serif;font-size:14px;font-weight:700;outline:none;min-width:0}
+.stsel{background:var(--s1);border:1px solid var(--bd);color:var(--tx3);font-family:'Sora',sans-serif;font-size:10px;padding:5px 8px;border-radius:6px;outline:none}
+.stfields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stfield label{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--tx3);display:block;margin-bottom:4px}
+.stfield input{width:100%;background:var(--s1);border:1.5px solid var(--bd);color:var(--tx);font-family:'Sora',sans-serif;font-size:15px;font-weight:600;padding:10px 12px;border-radius:9px;outline:none;-webkit-appearance:none;transition:border-color .2s}
+.stfield input:focus{border-color:var(--gold)}
+/* CHALLENGE */
+.chgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:14px}
+.chcell{aspect-ratio:1;background:var(--s2);border:1px solid var(--bd);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:all .15s}
+.chcell .cw{font-size:10px;font-weight:700;color:var(--tx2)}
+.chcell .ca{font-size:7px;color:var(--tx3)}
+.chcell:active{transform:scale(.88)}
+.chcell.done{background:var(--green)22;border-color:var(--green)}
+.chcell.done .cw{color:var(--green)}
+.chcell.done .ca{color:var(--green);opacity:.7}
+/* TAX */
+.txrow{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--bd);font-size:13px}
+.txrow:last-child{border-bottom:none}
+.txrow .tv{font-weight:700}
+.txhl{background:var(--gold)18;border:1px solid var(--gold)44;border-radius:12px;padding:18px;text-align:center;margin-top:10px}
+.txhl-lbl{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--tx3);margin-bottom:6px}
+.txhl-val{font-family:'Playfair Display',serif;font-size:34px;font-weight:900;color:var(--gold)}
+/* CHART */
+.chwrap{display:flex;align-items:flex-end;gap:4px;height:120px;margin-top:6px}
+.chcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.chbar{width:100%;border-radius:4px 4px 0 0;min-height:3px;transition:height .3s}
+.chlbl{font-size:7px;color:var(--tx3)}
+.chcol.on .chlbl{color:var(--gold);font-weight:700}
+/* SETTINGS SHEET INTERNALS */
+.setsec{margin-bottom:22px}
+.setseclbl{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--tx3);margin-bottom:12px}
+.thgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:26px}
+.ts{height:50px;border-radius:12px;cursor:pointer;border:2px solid transparent;transition:all .2s;-webkit-tap-highlight-color:transparent}
+.ts.on{border-color:#fff;box-shadow:0 0 0 1px var(--gold)}
+.togrow{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--bd);font-size:13px;color:var(--tx2)}
+.tog{position:relative;width:46px;height:26px;cursor:pointer;flex-shrink:0}
+.tog input{position:absolute;opacity:0;width:0;height:0}
+.tog-track{position:absolute;inset:0;background:var(--bd);border-radius:99px;transition:.25s}
+.tog-thumb{position:absolute;width:20px;height:20px;background:white;border-radius:50%;top:3px;left:3px;transition:.25s;box-shadow:0 1px 4px #0006}
+.tog input:checked ~ .tog-track{background:var(--gold)}
+.tog input:checked ~ .tog-thumb{transform:translateX(20px)}
+/* MORE */
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.mitem{background:var(--s2);border:1.5px solid var(--bd);border-radius:14px;padding:16px 14px;display:flex;flex-direction:column;gap:6px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mitem:active{transform:scale(.96)}
+.mitem.cur{border-color:var(--gold);background:var(--gold)18}
+.mico{font-size:26px}
+.mlbl{font-size:13px;font-weight:700;color:var(--tx)}
+.msub{font-size:10px;color:var(--tx3)}
+/* DONUT */
+.donut-c{width:150px;height:150px;position:relative;margin:0 auto 14px}
+.donut-c svg{transform:rotate(-90deg)}
+.donut-lw{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dlpct{font-family:'Playfair Display',serif;font-size:30px;font-weight:900;color:var(--gold)}
+.dlsub{font-size:9px;letter-spacing:2px;color:var(--tx3);text-transform:uppercase}
+.legrow{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.ld{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.ln{flex:1;font-size:12px;color:var(--tx2)}
+.lv{font-size:13px;font-weight:700}
+/* HEALTH */
+.hrwrap{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.hring{width:78px;height:78px;border-radius:50%;border:5px solid var(--green);display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;transition:border-color .3s}
+.hgrade{font-family:'Playfair Display',serif;font-size:32px;font-weight:900;line-height:1}
+.hinfo{flex:1}
+.htitle{font-size:15px;font-weight:700;margin-bottom:4px}
+.hsub{font-size:11px;color:var(--tx2);line-height:1.5}
+.tiprow{background:var(--s2);border-radius:10px;padding:10px 14px;font-size:12px;color:var(--tx2);display:flex;gap:10px;align-items:flex-start;margin-bottom:8px}
+/* MISC */
+.sep{height:1px;background:var(--bd);margin:14px 0}
+.sech{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin-bottom:4px}
+.sech em{color:var(--gold);font-style:italic}
+.secsub{font-size:11px;color:var(--tx3);margin-bottom:16px}
+.lrow{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--bd)}
+.lrow:last-child{border-bottom:none}
+.lrowlbl{font-size:13px;color:var(--tx2)}
+.lrowval{font-family:'Playfair Display',serif;font-size:20px;font-weight:700}
+.ccrow{display:flex;gap:8px;margin-top:10px}
+.ccrow input{background:var(--s2);border:1.5px solid var(--bd);color:var(--tx);font-family:'Sora',sans-serif;font-size:13px;padding:11px 14px;border-radius:10px;outline:none;transition:border-color .2s}
+.ccrow input:focus{border-color:var(--gold)}
+.ccnm{flex:1}.ccic{width:52px;text-align:center;font-size:18px}
+.ccbtn{background:var(--gold);color:#0D1117;border:none;padding:11px 14px;border-radius:10px;font-family:'Sora',sans-serif;font-size:12px;font-weight:800;cursor:pointer}
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash" class="hide">
+  <div class="orb"></div>
+  <div class="sp-logo">Pro<em>Budget</em></div>
+  <div class="sp-tag">Personal Finance · 2025</div>
+  <div class="sp-card">
+    <div class="sp-lbl">✦ Set Up Your Planner</div>
+    <div class="frow"><div class="flbl">Your Name</div><input class="finp" id="spName" placeholder="e.g. Alex" maxlength="20" value="Prince"></div>
+    <div class="frow"><div class="flbl">Currency</div>
+      <select class="fsel" id="spCur">
+        <option value="$">🇺🇸 $ USD</option><option value="£">🇬🇧 £ GBP</option>
+        <option value="€">🇪🇺 € EUR</option><option value="₹" selected="selected">🇮🇳 ₹ INR</option>
+        <option value="¥">🇯🇵 ¥ JPY</option><option value="C$">🇨🇦 C$ CAD</option>
+        <option value="A$">🇦🇺 A$ AUD</option><option value="₩">🇰🇷 ₩ KRW</option>
+        <option value="R">🇿🇦 R ZAR</option><option value="₺">🇹🇷 ₺ TRY</option>
+      </select>
+    </div>
+    <div class="frow"><div class="flbl">Annual Savings Goal</div><input class="finp" id="spGoal" type="number" inputmode="decimal" placeholder="e.g. 10000" value="10000"></div>
+    <div class="frow"><div class="flbl">Theme</div>
+      <div class="tc-row">
+        <div class="tc on" data-t="dark" style="background:linear-gradient(135deg,#0D1117,#D4A853)" onclick="pickT(this,'dark')"></div>
+        <div class="tc" data-t="light" style="background:linear-gradient(135deg,#F0EBE0,#C8A97E)" onclick="pickT(this,'light')"></div>
+        <div class="tc" data-t="ocean" style="background:linear-gradient(135deg,#06111F,#00C4E8)" onclick="pickT(this,'ocean')"></div>
+        <div class="tc" data-t="forest" style="background:linear-gradient(135deg,#071410,#6DC882)" onclick="pickT(this,'forest')"></div>
+        <div class="tc" data-t="rose" style="background:linear-gradient(135deg,#170D12,#E891A8)" onclick="pickT(this,'rose')"></div>
+      </div>
+    </div>
+  </div>
+  <button class="sp-btn" onclick="enterApp()">Open My Planner →</button>
+  <div class="sp-feats">
+    <div class="sf">📊 Dashboard</div><div class="sf">💰 Budget</div><div class="sf">🎯 Goals</div>
+    <div class="sf">💳 Debt</div><div class="sf">💎 Net Worth</div><div class="sf">📅 Bills</div>
+    <div class="sf">📈 Income</div><div class="sf">🧾 Tax</div><div class="sf">🔥 Challenge</div>
+  </div>
+</div>
+
+<!-- SETTINGS SHEET -->
+<div class="sovlay" id="setOvlay" onclick="if(event.target===this)closeSets()">
+  <div class="sheet">
+    <div class="shandle"></div>
+    <div class="shtitle">Settings <em>&amp;</em> Style</div>
+    <div class="setsec">
+      <div class="setseclbl">Profile</div>
+      <div class="field" style="margin-bottom:12px"><label>Name</label><input class="inp" id="setName" placeholder="Your name" oninput="applySets()" value="Prince"></div>
+      <div class="field" style="margin-bottom:12px"><label>Annual Goal</label><div class="iw"><span class="isym" id="setGoalSym">₹</span><input class="inp" id="setGoal" type="number" inputmode="decimal" placeholder="10000" oninput="applySets()" value="10000"></div></div>
+      <div class="field" style="margin-bottom:0"><label>Currency</label>
+        <select class="selinp" id="setCur" onchange="applySets()">
+          <option value="$">🇺🇸 $ USD</option><option value="£">🇬🇧 £ GBP</option>
+          <option value="€">🇪🇺 € EUR</option><option value="₹" selected="selected">🇮🇳 ₹ INR</option>
+          <option value="¥">🇯🇵 ¥ JPY</option><option value="C$">🇨🇦 C$ CAD</option>
+          <option value="A$">🇦🇺 A$ AUD</option><option value="₩">🇰🇷 ₩ KRW</option>
+          <option value="R">🇿🇦 R ZAR</option><option value="₺">🇹🇷 ₺ TRY</option>
+        </select>
+      </div>
+    </div>
+    <div class="setsec">
+      <div class="setseclbl" style="margin-bottom:26px">Theme</div>
+      <div class="thgrid" id="thGrid"><div class="ts on" style="background:linear-gradient(135deg,#0D1117,#D4A853)" onclick="setTheme('dark',this)"></div><div class="ts" style="background:linear-gradient(135deg,#F0EBE0,#C8A97E)" onclick="setTheme('light',this)"></div><div class="ts" style="background:linear-gradient(135deg,#06111F,#00C4E8)" onclick="setTheme('ocean',this)"></div><div class="ts" style="background:linear-gradient(135deg,#071410,#6DC882)" onclick="setTheme('forest',this)"></div><div class="ts" style="background:linear-gradient(135deg,#170D12,#E891A8)" onclick="setTheme('rose',this)"></div></div>
+    </div>
+    <div class="setsec">
+      <div class="setseclbl">Options</div>
+      <div class="togrow"><span>Show 50/30/20 guide</span><label class="tog"><input type="checkbox" id="tog1" checked="checked"><div class="tog-track"></div><div class="tog-thumb"></div></label></div>
+      <div class="togrow"><span>Show spending alerts</span><label class="tog"><input type="checkbox" id="tog2" checked="checked"><div class="tog-track"></div><div class="tog-thumb"></div></label></div>
+      <div class="togrow" style="border-bottom:none"><span>Compact expense view</span><label class="tog"><input type="checkbox" id="tog3"><div class="tog-track"></div><div class="tog-thumb"></div></label></div>
+    </div>
+    <button class="sp-btn" onclick="closeSets()">Save &amp; Close ✓</button>
+  </div>
+</div>
+
+<!-- MORE SHEET -->
+<div class="sovlay" id="moreOvlay" onclick="if(event.target===this)closeMore()">
+  <div class="sheet">
+    <div class="shandle"></div>
+    <div class="shtitle">More <em>Tools</em></div>
+    <div class="mgrid" id="moreGrid"><div class="mitem" onclick="goFromMore('networth')"><div class="mico">💎</div><div class="mlbl">Net Worth</div><div class="msub">Assets &amp; liabilities</div></div><div class="mitem" onclick="goFromMore('bills')"><div class="mico">📅</div><div class="mlbl">Bill Calendar</div><div class="msub">Due date tracker</div></div><div class="mitem" onclick="goFromMore('income')"><div class="mico">📈</div><div class="mlbl">Income Streams</div><div class="msub">All income sources</div></div><div class="mitem" onclick="goFromMore('tax')"><div class="mico">🧾</div><div class="mlbl">Tax Estimator</div><div class="msub">US Federal 2025</div></div><div class="mitem" onclick="goFromMore('challenge')"><div class="mico">🔥</div><div class="mlbl">52-Wk Challenge</div><div class="msub">Save $1,378/year</div></div><div class="mitem" onclick="goFromMore('annual')"><div class="mico">📉</div><div class="mlbl">Annual Report</div><div class="msub">Year projections</div></div></div>
+    <button class="sp-btn" style="background:var(--s2);color:var(--tx3)" onclick="closeMore()">Close</button>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" class="show">
+  <div class="topbar">
+    <div class="tb-l">
+      <div class="tb-title" id="tbTitle">Pro<em>Budget</em></div>
+      <div class="tb-sub" id="tbSub">May 2025</div>
+    </div>
+    <div class="tb-r">
+      <div class="avatar" id="tbAvatar" onclick="openSets()">P</div>
+    </div>
+  </div>
+  <div class="mstrip" id="mstrip"><button class="mo">Jan</button><button class="mo">Feb</button><button class="mo">Mar</button><button class="mo">Apr</button><button class="mo on">May</button><button class="mo">Jun</button><button class="mo">Jul</button><button class="mo">Aug</button><button class="mo">Sep</button><button class="mo">Oct</button><button class="mo">Nov</button><button class="mo">Dec</button></div>
+
+  <div class="scroll">
+
+    <!-- DASHBOARD -->
+    <div class="pg on" id="pg-dashboard">
+      <div class="hero">
+        <div class="hlbl" id="dMonthLbl">May · Monthly Overview</div>
+        <div class="hamt" id="dIncome">₹0</div>
+        <div class="hsub">Total income this month</div>
+        <div class="hrow">
+          <div class="hmini"><div class="hv" id="dExp" style="color:var(--red)">₹0</div><div class="hl">Expenses</div></div>
+          <div class="hdiv"></div>
+          <div class="hmini"><div class="hv" id="dSav" style="color:var(--gold)">₹0</div><div class="hl">Savings</div></div>
+          <div class="hdiv"></div>
+          <div class="hmini"><div class="hv" id="dNet" style="color: var(--green);">₹0</div><div class="hl">Left Over</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="chd">Health Score</div>
+        <div class="hrwrap"><div class="hring" id="hring" style="border-color: var(--tx3);"><div class="hgrade" id="hgrade">—</div></div><div class="hinfo"><div class="htitle" id="htitle">Enter your data</div><div class="hsub" id="hsub">Add income &amp; expenses to score</div></div></div>
+        <div id="htips"></div>
+      </div>
+      <div class="card">
+        <div class="chd">Spending Split <span class="ctr" id="donutTotal">₹0 spent</span></div>
+        <div class="donut-c"><svg id="donutSvg" width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="60" fill="none" stroke="var(--s3)" stroke-width="18"></circle></svg><div class="donut-lw"><div class="dlpct" id="dlpct">0%</div><div class="dlsub">Spent</div></div></div>
+        <div id="legList"></div>
+      </div>
+      <div class="card">
+        <div class="chd">Budget Rates</div>
+        <div class="pb"><div class="pbh"><span class="pbl">Spending</span><span class="pbv" id="prSpend" style="color: var(--green);">0.0%</span></div><div class="pbt"><div class="pbf" id="pfSpend" style="width: 0%; background: var(--green);"></div></div></div>
+        <div class="pb"><div class="pbh"><span class="pbl">Savings Rate</span><span class="pbv" id="prSave" style="color:var(--gold)">0.0%</span></div><div class="pbt"><div class="pbf" id="pfSave" style="width:0%;background:var(--gold)"></div></div></div>
+        <div class="pb"><div class="pbh"><span class="pbl">Needs (≤50%)</span><span class="pbv" id="prNeeds" style="color:var(--blue)">0.0%</span></div><div class="pbt"><div class="pbf" id="pfNeeds" style="width:0%;background:var(--blue)"></div></div></div>
+        <div class="pb" style="margin-bottom:0"><div class="pbh"><span class="pbl">Wants (≤30%)</span><span class="pbv" id="prWants" style="color:var(--pur)">0.0%</span></div><div class="pbt"><div class="pbf" id="pfWants" style="width:0%;background:var(--pur)"></div></div></div>
+      </div>
+      <div class="card"><div class="chd">Top Goals <span class="ctr" id="dGoalCtr">3</span></div><div id="dGoals"><div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span>🏖️ Vacation Fund</span><span style="color:#F0C97A;font-weight:700">27%</span></div><div class="pbt"><div class="pbf" style="width:27%;background:#F0C97A"></div></div></div><div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span>🚨 Emergency Fund</span><span style="color:#2ECC8F;font-weight:700">32%</span></div><div class="pbt"><div class="pbf" style="width:32%;background:#2ECC8F"></div></div></div><div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span>💻 New Laptop</span><span style="color:#4EAEE8;font-weight:700">25%</span></div><div class="pbt"><div class="pbf" style="width:25%;background:#4EAEE8"></div></div></div></div></div>
+      <div class="card"><div class="chd">Bills <span class="ctr" id="dBillsCtr">₹1,361.00/mo</span></div><div id="dBills"><div class="lrow"><span style="color:var(--tx2)">📅 Day 1 · Rent</span><span style="color:var(--gold);font-weight:700">₹1,200</span></div><div class="lrow"><span style="color:var(--tx2)">📅 Day 5 · Electric</span><span style="color:var(--gold);font-weight:700">₹85</span></div><div class="lrow"><span style="color:var(--green)">📅 Day 12 · Netflix ✓</span><span style="color:var(--gold);font-weight:700">₹16</span></div><div class="lrow"><span style="color:var(--tx2)">📅 Day 15 · Internet</span><span style="color:var(--gold);font-weight:700">₹60</span></div></div></div>
+    </div>
+
+    <!-- BUDGET -->
+    <div class="pg" id="pg-budget">
+      <div class="sech">Monthly <em>Budget</em></div>
+      <div class="secsub" id="budSub">May 2025 · Track income &amp; expenses</div>
+      <div class="card">
+        <div class="chd">Income</div>
+        <div class="field"><label>Take-Home Pay</label><div class="iw"><span class="isym bigs" id="sInc1">₹</span><input class="inp big" id="income" type="number" inputmode="decimal" placeholder="0" oninput="update()"></div></div>
+        <div class="field"><label>Side Income / Freelance</label><div class="iw"><span class="isym" id="sInc2">₹</span><input class="inp" id="income2" type="number" inputmode="decimal" placeholder="0" oninput="update()"></div></div>
+        <div class="field" style="margin-bottom:0"><label>Other Income</label><div class="iw"><span class="isym" id="sInc3">₹</span><input class="inp" id="income3" type="number" inputmode="decimal" placeholder="0" oninput="update()"></div></div>
+      </div>
+      <div class="card">
+        <div class="chd">Expenses <span class="ctr" id="totExpLbl">₹0 total</span></div>
+        <div id="catList"><div class="crow"><div class="cico">🏠</div><div class="cbody"><div class="cnm">Housing/Rent</div><div class="ctp">Need</div><div class="cmtrack"><div class="cmfill" id="cmf-0" style="background: rgb(212, 168, 83); width: 0%;"></div></div></div><input class="cinp" type="number" inputmode="decimal" placeholder="0" oninput="update()" style="color:#D4A853"></div><div class="crow"><div class="cico">🛒</div><div class="cbody"><div class="cnm">Groceries</div><div class="ctp">Need</div><div class="cmtrack"><div class="cmfill" id="cmf-1" style="background: rgb(46, 204, 143); width: 0%;"></div></div></div><input class="cinp" type="number" inputmode="decimal" placeholder="0" oninput="update()" style="color:#2ECC8F"></div><div class="crow"><div class="cico">💡</div><div class="cbody"><div class="cnm">Utilities</div><div class="ctp">Need</div><div class="cmtrack"><div class="cmfill" id="cmf-2" style="background: rgb(78, 174, 232); width: 0%;"></div></div></div><input class="cinp" type="number" inputmode="decimal" placeholder="0" oninput="update()" style="color:#4EAEE8"></div><div class="crow"><div class="cico">🛡️</div><div class="cbody"><div class="cnm">Insurance</div><div class="ctp">Need</div><div class="cmtrack"><div class="cmfill" id="cmf-3" style="background: rgb(123, 175, 212); width: 0%;"></div></div></div><input class="cinp" type="number" inputmode="decimal" placeholder="0" oninput="update()" style="color:#7BAFD4"></div><div class="crow"><div class="cico">🚗</div><div class="cbody"><div class="cnm">Transport</div><div class="ctp">Need</div><div class="cmtrack"><div class="cmfill" id="cmf-4" style="background: rgb(106, 143, 194); width: 0%;"></div></div></div><input class="cinp" type="number" inputmode="decimal" placeholder="0" oninput="update()" style="color:#6A8FC2"></div><div class="crow"><div class="cico">💊</div><div class="cbody"><div class="cnm">Healthcare</div><div class="ctp">Need</div><div class="cmtrack"><div class="cmfill" id="cmf-5" style="background: rgb(232, 82, 106); width: 0%;"></div></div></div><input class="cinp" type="number" inputmode="decimal" placeholder="0" oninput="update()" style="color:#E8526A"></div><div class="crow"><div class="cico">🍽️</div><div class="cbody"><div class="cnm">Dining Out</div><div class="ctp">Need</div><div class="cmtrack"><div class="cmfill" id="cmf-6" style="background: rgb(240, 201, 122); width: 0%;"></div></div></div><input class="cinp" type="number" inputmode="decimal" placeholder="0" oninput="update()" style="color:#F0C97A"></div><div class="crow"><div class="cico">🎬</div><div class="cbody"><div class="cnm">Entertainment</div><div class="ctp">Need</div><div class="cmtrack"><div class="cmfill" id="cmf-7" style="background: rgb(164, 124, 232); width: 0%;"></div></div></div><input class="cinp" type="number" inputmode="decimal" placeholder="0" oninput="update()" style="color:#A47CE8"></div><div class="crow"><div class="cico">🛍️</div><div class="cbody"><div class="cnm">Shopping</div><div class="ctp">Need</div><div class="cmtrack"><div class="cmfill" id="cmf-8" style="background: rgb(240, 128, 128); width: 0%;"></div></div></div><input class="cinp" type="number" inputmode="decimal" placeholder="0" oninput="update()" style="color:#F08080"></div><div class="crow"><div class="cico">📱</div><div class="cbody"><div class="cnm">Subscriptions</div><div class="ctp">Need</div><div class="cmtrack"><div class="cmfill" id="cmf-9" style="background: rgb(128, 203, 196); width: 0%;"></div></div></div><input class="cinp" type="number" inputmode="decimal" placeholder="0" oninput="update()" style="color:#80CBC4"></div><div class="crow"><div class="cico">📚</div><div class="cbody"><div class="cnm">Education</div><div class="ctp">Need</div><div class="cmtrack"><div class="cmfill" id="cmf-10" style="background: rgb(206, 147, 216); width: 0%;"></div></div></div><input class="cinp" type="number" inputmode="decimal" placeholder="0" oninput="update()" style="color:#CE93D8"></div><div class="crow"><div class="cico">📦</div><div class="cbody"><div class="cnm">Miscellaneous</div><div class="ctp">Need</div><div class="cmtrack"><div class="cmfill" id="cmf-11" style="background: rgb(188, 170, 164); width: 0%;"></div></div></div><input class="cinp" type="number" inputmode="decimal" placeholder="0" oninput="update()" style="color:#BCAAA4"></div></div>
+        <div class="ccrow"><input class="ccnm" id="newCatNm" placeholder="Category name…" maxlength="22"><input class="ccic" id="newCatIc" placeholder="📌" maxlength="2"><button class="ccbtn" onclick="addCat()">＋ Add</button></div>
+      </div>
+      <div class="card">
+        <div class="chd">Savings</div>
+        <div class="field"><label>Emergency Fund</label><div class="iw"><span class="isym" id="sS1">₹</span><input class="inp" id="sav1" type="number" inputmode="decimal" placeholder="0" oninput="update()"></div></div>
+        <div class="field"><label>Investments / Retirement</label><div class="iw"><span class="isym" id="sS2">₹</span><input class="inp" id="sav2" type="number" inputmode="decimal" placeholder="0" oninput="update()"></div></div>
+        <div class="field" style="margin-bottom:0"><label>Other Savings</label><div class="iw"><span class="isym" id="sS3">₹</span><input class="inp" id="sav3" type="number" inputmode="decimal" placeholder="0" oninput="update()"></div></div>
+      </div>
+      <div class="card"><div class="chd">Summary</div><div id="budSum"><div class="lrow"><span class="lrowlbl">Total Income</span><span class="lrowval" style="color:var(--green)">₹0.00</span></div><div class="lrow"><span class="lrowlbl">Total Expenses</span><span class="lrowval" style="color:var(--red)">₹0.00</span></div><div class="lrow"><span class="lrowlbl">Total Savings</span><span class="lrowval" style="color:var(--gold)">₹0.00</span></div><div class="lrow"><span class="lrowlbl">Net Remaining</span><span class="lrowval" style="color:var(--green)">₹0.00</span></div></div></div>
+    </div>
+
+    <!-- GOALS -->
+    <div class="pg" id="pg-goals">
+      <div class="sech">Savings <em>Goals</em></div><div class="secsub">Dream it. Plan it. Save it.</div>
+      <div class="sgrid">
+        <div class="scard cy"><div class="sico">🎯</div><div class="slbl">Active Goals</div><div class="sval" id="gCnt" style="color:var(--gold)">3</div></div>
+        <div class="scard cg"><div class="sico">✅</div><div class="slbl">Total Saved</div><div class="sval" id="gSaved" style="color:var(--green)">₹4,500</div></div>
+      </div>
+      <div id="goalsList"><div class="gcard"><div class="gtop"><input class="gemoji" value="🏖️" maxlength="2" oninput="goals[0].e=this.value"><input class="gname" value="Vacation Fund" oninput="goals[0].n=this.value"><div class="gbadge" style="background:#F0C97A22;color:#F0C97A">27%</div><button class="delbtn" onclick="goals.splice(0,1);renderGoals()">✕</button></div><div class="gtrack"><div class="gfill" style="width:26.666666666666668%;background:#F0C97A"></div></div><div class="gnums"><div class="gf"><label>Saved</label><input type="number" inputmode="decimal" style="color:var(--green)" value="800" oninput="goals[0].sv=parseFloat(this.value)||0;renderGoals();updateDGoals()"></div><div class="gf"><label>Target</label><input type="number" inputmode="decimal" style="color:var(--red)" value="3000" oninput="goals[0].tgt=parseFloat(this.value)||0;renderGoals()"></div></div><input class="gdate" type="date" value="2025-12-31" oninput="goals[0].d=this.value;renderGoals()"><div class="ghint">₹2,200 remaining to reach target</div></div><div class="gcard"><div class="gtop"><input class="gemoji" value="🚨" maxlength="2" oninput="goals[1].e=this.value"><input class="gname" value="Emergency Fund" oninput="goals[1].n=this.value"><div class="gbadge" style="background:#2ECC8F22;color:#2ECC8F">32%</div><button class="delbtn" onclick="goals.splice(1,1);renderGoals()">✕</button></div><div class="gtrack"><div class="gfill" style="width:32%;background:#2ECC8F"></div></div><div class="gnums"><div class="gf"><label>Saved</label><input type="number" inputmode="decimal" style="color:var(--green)" value="3200" oninput="goals[1].sv=parseFloat(this.value)||0;renderGoals();updateDGoals()"></div><div class="gf"><label>Target</label><input type="number" inputmode="decimal" style="color:var(--red)" value="10000" oninput="goals[1].tgt=parseFloat(this.value)||0;renderGoals()"></div></div><input class="gdate" type="date" value="2026-06-01" oninput="goals[1].d=this.value;renderGoals()"><div class="ghint">💡 Save ~₹25,500/mo to reach goal in 8 days</div></div><div class="gcard"><div class="gtop"><input class="gemoji" value="💻" maxlength="2" oninput="goals[2].e=this.value"><input class="gname" value="New Laptop" oninput="goals[2].n=this.value"><div class="gbadge" style="background:#4EAEE822;color:#4EAEE8">25%</div><button class="delbtn" onclick="goals.splice(2,1);renderGoals()">✕</button></div><div class="gtrack"><div class="gfill" style="width:25%;background:#4EAEE8"></div></div><div class="gnums"><div class="gf"><label>Saved</label><input type="number" inputmode="decimal" style="color:var(--green)" value="500" oninput="goals[2].sv=parseFloat(this.value)||0;renderGoals();updateDGoals()"></div><div class="gf"><label>Target</label><input type="number" inputmode="decimal" style="color:var(--red)" value="2000" oninput="goals[2].tgt=parseFloat(this.value)||0;renderGoals()"></div></div><input class="gdate" type="date" value="2025-09-01" oninput="goals[2].d=this.value;renderGoals()"><div class="ghint">₹1,500 remaining to reach target</div></div></div>
+      <button class="addbtn" onclick="addGoal()">＋ Add New Goal</button>
+    </div>
+
+    <!-- DEBT -->
+    <div class="pg" id="pg-debt">
+      <div class="sech">Debt <em>Tracker</em></div><div class="secsub">Track every debt &amp; payoff progress</div>
+      <div class="sgrid">
+        <div class="scard cr"><div class="sico">💳</div><div class="slbl">Total Debt</div><div class="sval" id="dtTot" style="color:var(--red)">₹21,200</div></div>
+        <div class="scard cg"><div class="sico">✅</div><div class="slbl">Paid Off</div><div class="sval" id="dtPaid" style="color:var(--green)">₹8,800</div></div>
+        <div class="scard cy"><div class="sico">📊</div><div class="slbl">Progress</div><div class="sval" id="dtPct" style="color:var(--gold)">29%</div></div>
+        <div class="scard cb"><div class="sico">📅</div><div class="slbl">Monthly Pmt</div><div class="sval" id="dtMo" style="color:var(--blue)">₹550</div></div>
+      </div>
+      <div id="debtList"><div class="dcard"><div class="dhead"><input class="dname" value="Credit Card" oninput="debts[0].n=this.value"><select class="dtsel" onchange="debts[0].t=this.value"><option value="credit" selected="selected">Credit</option><option value="student">Student</option><option value="auto">Auto</option><option value="mortgage">Mortgage</option><option value="other">Other</option></select><button class="delbtn" onclick="debts.splice(0,1);renderDebts()">✕</button></div><div class="dfields"><div class="dfield"><label>Balance</label><input type="number" inputmode="decimal" value="3200" oninput="debts[0].b=parseFloat(this.value)||0;renderDebts()" style="color:var(--red)"></div><div class="dfield"><label>Original</label><input type="number" inputmode="decimal" value="5000" oninput="debts[0].o=parseFloat(this.value)||0;renderDebts()"></div><div class="dfield"><label>Payment/mo</label><input type="number" inputmode="decimal" value="200" oninput="debts[0].p=parseFloat(this.value)||0;renderDebts()" style="color:var(--gold)"></div><div class="dfield"><label>Rate APR%</label><input type="number" inputmode="decimal" step="0.1" value="19.9" oninput="debts[0].r=parseFloat(this.value)||0;renderDebts()" style="color:var(--ora)"></div></div><div class="dbt"><div class="dbf" style="width:36%"></div></div><div class="dmeta"><span>36% paid</span><span>~16 pmts left</span><span>19.9% APR</span></div></div><div class="dcard"><div class="dhead"><input class="dname" value="Student Loan" oninput="debts[1].n=this.value"><select class="dtsel" onchange="debts[1].t=this.value"><option value="credit">Credit</option><option value="student" selected="selected">Student</option><option value="auto">Auto</option><option value="mortgage">Mortgage</option><option value="other">Other</option></select><button class="delbtn" onclick="debts.splice(1,1);renderDebts()">✕</button></div><div class="dfields"><div class="dfield"><label>Balance</label><input type="number" inputmode="decimal" value="18000" oninput="debts[1].b=parseFloat(this.value)||0;renderDebts()" style="color:var(--red)"></div><div class="dfield"><label>Original</label><input type="number" inputmode="decimal" value="25000" oninput="debts[1].o=parseFloat(this.value)||0;renderDebts()"></div><div class="dfield"><label>Payment/mo</label><input type="number" inputmode="decimal" value="350" oninput="debts[1].p=parseFloat(this.value)||0;renderDebts()" style="color:var(--gold)"></div><div class="dfield"><label>Rate APR%</label><input type="number" inputmode="decimal" step="0.1" value="5.5" oninput="debts[1].r=parseFloat(this.value)||0;renderDebts()" style="color:var(--ora)"></div></div><div class="dbt"><div class="dbf" style="width:28.000000000000004%"></div></div><div class="dmeta"><span>28% paid</span><span>~52 pmts left</span><span>5.5% APR</span></div></div></div>
+      <button class="addbtn" onclick="addDebt()">＋ Add Debt Account</button>
+    </div>
+
+    <!-- NET WORTH -->
+    <div class="pg" id="pg-networth">
+      <div class="sech">Net <em>Worth</em></div><div class="secsub">Assets minus liabilities = real wealth</div>
+      <div class="card">
+        <div class="chd" style="color:var(--green)">Assets 💚</div>
+        <div class="nwseclbl" style="color:var(--green)">Cash &amp; Savings</div><div id="nwCash"><div class="nwrow"><input class="nwname" placeholder="Name" value="Checking" oninput="nw['cash'][0].n=this.value"><input class="nwval" type="number" inputmode="decimal" placeholder="0" value="2400" oninput="nw['cash'][0].v=this.value;renderNW()" style="color:var(--green)"><button class="delbtn" onclick="nw['cash'].splice(0,1);renderNW()">✕</button></div><div class="nwrow"><input class="nwname" placeholder="Name" value="Savings" oninput="nw['cash'][1].n=this.value"><input class="nwval" type="number" inputmode="decimal" placeholder="0" value="8500" oninput="nw['cash'][1].v=this.value;renderNW()" style="color:var(--green)"><button class="delbtn" onclick="nw['cash'].splice(1,1);renderNW()">✕</button></div></div><button class="nwaddbtn" onclick="addNw('cash')">＋ Add Account</button>
+        <div class="sep"></div>
+        <div class="nwseclbl" style="color:var(--blue)">Investments</div><div id="nwInvest"><div class="nwrow"><input class="nwname" placeholder="Name" value="401k" oninput="nw['invest'][0].n=this.value"><input class="nwval" type="number" inputmode="decimal" placeholder="0" value="22000" oninput="nw['invest'][0].v=this.value;renderNW()" style="color:var(--green)"><button class="delbtn" onclick="nw['invest'].splice(0,1);renderNW()">✕</button></div><div class="nwrow"><input class="nwname" placeholder="Name" value="Brokerage" oninput="nw['invest'][1].n=this.value"><input class="nwval" type="number" inputmode="decimal" placeholder="0" value="5500" oninput="nw['invest'][1].v=this.value;renderNW()" style="color:var(--green)"><button class="delbtn" onclick="nw['invest'].splice(1,1);renderNW()">✕</button></div></div><button class="nwaddbtn" onclick="addNw('invest')">＋ Add Investment</button>
+        <div class="sep"></div>
+        <div class="nwseclbl" style="color:var(--pur)">Property &amp; Other</div><div id="nwProp"><div class="nwrow"><input class="nwname" placeholder="Name" value="Car" oninput="nw['prop'][0].n=this.value"><input class="nwval" type="number" inputmode="decimal" placeholder="0" value="12000" oninput="nw['prop'][0].v=this.value;renderNW()" style="color:var(--green)"><button class="delbtn" onclick="nw['prop'].splice(0,1);renderNW()">✕</button></div></div><button class="nwaddbtn" onclick="addNw('prop')">＋ Add Asset</button>
+        <div class="nwtotrow"><span style="color:var(--tx2);font-size:13px">Total Assets</span><span class="nwtotval" id="nwATot" style="color:var(--green)">₹50,400</span></div>
+      </div>
+      <div class="card">
+        <div class="chd" style="color:var(--red)">Liabilities 🔴</div>
+        <div class="nwseclbl" style="color:var(--red)">Debts &amp; Loans</div><div id="nwDebts"><div class="nwrow"><input class="nwname" placeholder="Name" value="Credit Card" oninput="nw['debts'][0].n=this.value"><input class="nwval" type="number" inputmode="decimal" placeholder="0" value="3200" oninput="nw['debts'][0].v=this.value;renderNW()" style="color:var(--red)"><button class="delbtn" onclick="nw['debts'].splice(0,1);renderNW()">✕</button></div><div class="nwrow"><input class="nwname" placeholder="Name" value="Student Loan" oninput="nw['debts'][1].n=this.value"><input class="nwval" type="number" inputmode="decimal" placeholder="0" value="18000" oninput="nw['debts'][1].v=this.value;renderNW()" style="color:var(--red)"><button class="delbtn" onclick="nw['debts'].splice(1,1);renderNW()">✕</button></div></div><button class="nwaddbtn" onclick="addNw('debts')">＋ Add Liability</button>
+        <div class="nwtotrow"><span style="color:var(--tx2);font-size:13px">Total Liabilities</span><span class="nwtotval" id="nwLTot" style="color:var(--red)">₹21,200</span></div>
+        <div class="nwnetbox"><div class="nwnetlbl">Your Net Worth</div><div class="nwnetval" id="nwNet" style="color:var(--gold)">₹29,200</div></div>
+        <div class="pb" style="margin-top:16px;margin-bottom:0"><div class="pbh"><span class="pbl">Debt-to-Asset Ratio</span><span class="pbv" id="nwRatio" style="color:var(--red)">42%</span></div><div class="pbt"><div class="pbf" id="nwRatioBar" style="width: 42.0635%; background: var(--red);"></div></div></div>
+      </div>
+    </div>
+
+    <!-- BILLS -->
+    <div class="pg" id="pg-bills">
+      <div class="sech">Bill <em>Calendar</em></div><div class="secsub">Never miss a payment again</div>
+      <div class="sgrid">
+        <div class="scard cr"><div class="sico">📅</div><div class="slbl">Monthly Total</div><div class="sval" id="billTot" style="color:var(--red)">₹1,361.00</div></div>
+        <div class="scard cg"><div class="sico">✅</div><div class="slbl">Paid This Month</div><div class="sval" id="billPaid" style="color:var(--green)">₹16.00</div></div>
+      </div>
+      <div class="card"><div class="chd">Bills &amp; Subscriptions <span class="ctr" style="cursor:pointer" onclick="addBill()">＋ Add</span></div><div id="billList"><div class="brow"><div class="bday">1</div><div class="bbody"><input class="bname" value="Rent" oninput="bills[0].n=this.value"><select class="bfsel" onchange="bills[0].f=this.value;renderBills()"><option value="monthly" selected="selected">Monthly</option><option value="quarterly">Quarterly</option><option value="annual">Annual</option></select></div><div class="bright"><input class="bamt" type="number" inputmode="decimal" value="1200" oninput="bills[0].a=parseFloat(this.value)||0;renderBills()"><input class="bchk" type="checkbox" onchange="bills[0].p=this.checked;renderBills()"></div><button class="delbtn" style="margin-left:4px" onclick="bills.splice(0,1);renderBills()">✕</button></div><div class="brow"><div class="bday">5</div><div class="bbody"><input class="bname" value="Electric" oninput="bills[1].n=this.value"><select class="bfsel" onchange="bills[1].f=this.value;renderBills()"><option value="monthly" selected="selected">Monthly</option><option value="quarterly">Quarterly</option><option value="annual">Annual</option></select></div><div class="bright"><input class="bamt" type="number" inputmode="decimal" value="85" oninput="bills[1].a=parseFloat(this.value)||0;renderBills()"><input class="bchk" type="checkbox" onchange="bills[1].p=this.checked;renderBills()"></div><button class="delbtn" style="margin-left:4px" onclick="bills.splice(1,1);renderBills()">✕</button></div><div class="brow"><div class="bday">12</div><div class="bbody"><input class="bname" value="Netflix" oninput="bills[2].n=this.value"><select class="bfsel" onchange="bills[2].f=this.value;renderBills()"><option value="monthly" selected="selected">Monthly</option><option value="quarterly">Quarterly</option><option value="annual">Annual</option></select></div><div class="bright"><input class="bamt" type="number" inputmode="decimal" value="16" oninput="bills[2].a=parseFloat(this.value)||0;renderBills()"><input class="bchk" type="checkbox" checked="checked" onchange="bills[2].p=this.checked;renderBills()"></div><button class="delbtn" style="margin-left:4px" onclick="bills.splice(2,1);renderBills()">✕</button></div><div class="brow"><div class="bday">15</div><div class="bbody"><input class="bname" value="Internet" oninput="bills[3].n=this.value"><select class="bfsel" onchange="bills[3].f=this.value;renderBills()"><option value="monthly" selected="selected">Monthly</option><option value="quarterly">Quarterly</option><option value="annual">Annual</option></select></div><div class="bright"><input class="bamt" type="number" inputmode="decimal" value="60" oninput="bills[3].a=parseFloat(this.value)||0;renderBills()"><input class="bchk" type="checkbox" onchange="bills[3].p=this.checked;renderBills()"></div><button class="delbtn" style="margin-left:4px" onclick="bills.splice(3,1);renderBills()">✕</button></div></div></div>
+    </div>
+
+    <!-- INCOME -->
+    <div class="pg" id="pg-income">
+      <div class="sech">Income <em>Streams</em></div><div class="secsub">Track every source of money</div>
+      <div class="sgrid">
+        <div class="scard cg"><div class="sico">💼</div><div class="slbl">Active Income</div><div class="sval" id="isActive" style="color:var(--green)">₹0</div></div>
+        <div class="scard cy"><div class="sico">📦</div><div class="slbl">Passive Income</div><div class="sval" id="isPassive" style="color:var(--gold)">₹0</div></div>
+      </div>
+      <div id="streamList"><div class="stcard"><div class="sthead"><input class="stemoji" value="💼" maxlength="2" oninput="streams[0].e=this.value;renderStreams()"><input class="stname" value="Main Salary" oninput="streams[0].n=this.value"><select class="stsel" onchange="streams[0].t=this.value;renderStreams()"><option value="active" selected="selected">Active</option><option value="passive">Passive</option></select><button class="delbtn" onclick="streams.splice(0,1);renderStreams()">✕</button></div><div class="stfields"><div class="stfield"><label>Monthly</label><input type="number" inputmode="decimal" placeholder="0" oninput="streams[0].m=this.value;renderStreams()" style="color:var(--green)"></div><div class="stfield"><label>Annual</label><input type="number" inputmode="decimal" placeholder="0" oninput="streams[0].a=this.value" style="color:var(--gold)"></div></div></div><div class="stcard"><div class="sthead"><input class="stemoji" value="💻" maxlength="2" oninput="streams[1].e=this.value;renderStreams()"><input class="stname" value="Freelance" oninput="streams[1].n=this.value"><select class="stsel" onchange="streams[1].t=this.value;renderStreams()"><option value="active" selected="selected">Active</option><option value="passive">Passive</option></select><button class="delbtn" onclick="streams.splice(1,1);renderStreams()">✕</button></div><div class="stfields"><div class="stfield"><label>Monthly</label><input type="number" inputmode="decimal" placeholder="0" oninput="streams[1].m=this.value;renderStreams()" style="color:var(--green)"></div><div class="stfield"><label>Annual</label><input type="number" inputmode="decimal" placeholder="0" oninput="streams[1].a=this.value" style="color:var(--gold)"></div></div></div><div class="stcard"><div class="sthead"><input class="stemoji" value="📦" maxlength="2" oninput="streams[2].e=this.value;renderStreams()"><input class="stname" value="Dividends" oninput="streams[2].n=this.value"><select class="stsel" onchange="streams[2].t=this.value;renderStreams()"><option value="active">Active</option><option value="passive" selected="selected">Passive</option></select><button class="delbtn" onclick="streams.splice(2,1);renderStreams()">✕</button></div><div class="stfields"><div class="stfield"><label>Monthly</label><input type="number" inputmode="decimal" placeholder="0" oninput="streams[2].m=this.value;renderStreams()" style="color:var(--green)"></div><div class="stfield"><label>Annual</label><input type="number" inputmode="decimal" placeholder="0" oninput="streams[2].a=this.value" style="color:var(--gold)"></div></div></div></div>
+      <button class="addbtn" onclick="addStream()">＋ Add Income Stream</button>
+    </div>
+
+    <!-- TAX -->
+    <div class="pg" id="pg-tax">
+      <div class="sech">Tax <em>Estimator</em></div><div class="secsub">US 2025 federal income tax estimate</div>
+      <div class="card">
+        <div class="chd">Income Details</div>
+        <div class="field"><label>Annual Gross Income</label><div class="iw"><span class="isym">₹</span><input class="inp" id="taxInc" type="number" inputmode="decimal" placeholder="60000" oninput="calcTax()"></div></div>
+        <div class="field"><label>Filing Status</label><select class="selinp" id="taxStatus" onchange="calcTax()"><option value="single" selected="selected">Single</option><option value="married">Married Filing Jointly</option><option value="head">Head of Household</option></select></div>
+        <div class="field"><label>Pre-tax Deductions (401k, HSA…)</label><div class="iw"><span class="isym">₹</span><input class="inp" id="taxPretax" type="number" inputmode="decimal" placeholder="0" oninput="calcTax()"></div></div>
+        <div class="field" style="margin-bottom:0"><label>Other Deductions</label><div class="iw"><span class="isym">₹</span><input class="inp" id="taxOther" type="number" inputmode="decimal" placeholder="0" oninput="calcTax()"></div></div>
+      </div>
+      <div class="card" id="taxResult"><div style="color:var(--tx3);font-size:12px;text-align:center;padding:20px">Enter income above to see estimate</div></div>
+    </div>
+
+    <!-- CHALLENGE -->
+    <div class="pg" id="pg-challenge">
+      <div class="sech">52-Week <em>Challenge</em></div><div class="secsub">Save $1,378 by Dec 31st</div>
+      <div class="sgrid">
+        <div class="scard cy"><div class="sico">🔥</div><div class="slbl">Saved So Far</div><div class="sval" id="chSaved" style="color:var(--gold)">₹0</div></div>
+        <div class="scard cg"><div class="sico">✅</div><div class="slbl">Weeks Done</div><div class="sval" id="chWeeks" style="color:var(--green)">0/52</div></div>
+      </div>
+      <div class="card">
+        <div class="chd">Weekly Grid <span class="ctr" id="chPct">0%</span></div>
+        <div class="pb" style="margin-bottom:14px"><div class="pbt"><div class="pbf" id="chBar" style="width:0%;background:var(--gold)"></div></div></div>
+        <div class="chgrid" id="chGrid"><div class="chcell"><div class="cw">1</div><div class="ca">₹1</div></div><div class="chcell"><div class="cw">2</div><div class="ca">₹2</div></div><div class="chcell"><div class="cw">3</div><div class="ca">₹3</div></div><div class="chcell"><div class="cw">4</div><div class="ca">₹4</div></div><div class="chcell"><div class="cw">5</div><div class="ca">₹5</div></div><div class="chcell"><div class="cw">6</div><div class="ca">₹6</div></div><div class="chcell"><div class="cw">7</div><div class="ca">₹7</div></div><div class="chcell"><div class="cw">8</div><div class="ca">₹8</div></div><div class="chcell"><div class="cw">9</div><div class="ca">₹9</div></div><div class="chcell"><div class="cw">10</div><div class="ca">₹10</div></div><div class="chcell"><div class="cw">11</div><div class="ca">₹11</div></div><div class="chcell"><div class="cw">12</div><div class="ca">₹12</div></div><div class="chcell"><div class="cw">13</div><div class="ca">₹13</div></div><div class="chcell"><div class="cw">14</div><div class="ca">₹14</div></div><div class="chcell"><div class="cw">15</div><div class="ca">₹15</div></div><div class="chcell"><div class="cw">16</div><div class="ca">₹16</div></div><div class="chcell"><div class="cw">17</div><div class="ca">₹17</div></div><div class="chcell"><div class="cw">18</div><div class="ca">₹18</div></div><div class="chcell"><div class="cw">19</div><div class="ca">₹19</div></div><div class="chcell"><div class="cw">20</div><div class="ca">₹20</div></div><div class="chcell"><div class="cw">21</div><div class="ca">₹21</div></div><div class="chcell"><div class="cw">22</div><div class="ca">₹22</div></div><div class="chcell"><div class="cw">23</div><div class="ca">₹23</div></div><div class="chcell"><div class="cw">24</div><div class="ca">₹24</div></div><div class="chcell"><div class="cw">25</div><div class="ca">₹25</div></div><div class="chcell"><div class="cw">26</div><div class="ca">₹26</div></div><div class="chcell"><div class="cw">27</div><div class="ca">₹27</div></div><div class="chcell"><div class="cw">28</div><div class="ca">₹28</div></div><div class="chcell"><div class="cw">29</div><div class="ca">₹29</div></div><div class="chcell"><div class="cw">30</div><div class="ca">₹30</div></div><div class="chcell"><div class="cw">31</div><div class="ca">₹31</div></div><div class="chcell"><div class="cw">32</div><div class="ca">₹32</div></div><div class="chcell"><div class="cw">33</div><div class="ca">₹33</div></div><div class="chcell"><div class="cw">34</div><div class="ca">₹34</div></div><div class="chcell"><div class="cw">35</div><div class="ca">₹35</div></div><div class="chcell"><div class="cw">36</div><div class="ca">₹36</div></div><div class="chcell"><div class="cw">37</div><div class="ca">₹37</div></div><div class="chcell"><div class="cw">38</div><div class="ca">₹38</div></div><div class="chcell"><div class="cw">39</div><div class="ca">₹39</div></div><div class="chcell"><div class="cw">40</div><div class="ca">₹40</div></div><div class="chcell"><div class="cw">41</div><div class="ca">₹41</div></div><div class="chcell"><div class="cw">42</div><div class="ca">₹42</div></div><div class="chcell"><div class="cw">43</div><div class="ca">₹43</div></div><div class="chcell"><div class="cw">44</div><div class="ca">₹44</div></div><div class="chcell"><div class="cw">45</div><div class="ca">₹45</div></div><div class="chcell"><div class="cw">46</div><div class="ca">₹46</div></div><div class="chcell"><div class="cw">47</div><div class="ca">₹47</div></div><div class="chcell"><div class="cw">48</div><div class="ca">₹48</div></div><div class="chcell"><div class="cw">49</div><div class="ca">₹49</div></div><div class="chcell"><div class="cw">50</div><div class="ca">₹50</div></div><div class="chcell"><div class="cw">51</div><div class="ca">₹51</div></div><div class="chcell"><div class="cw">52</div><div class="ca">₹52</div></div></div>
+      </div>
+      <div class="card"><div class="chd">How It Works</div><div style="font-size:13px;color:var(--tx2);line-height:2">✦ Each week, save that week's number<br>✦ Week 1 = $1 · Week 26 = $26 · Week 52 = $52<br>✦ Tap a week cell to mark it done<br>✦ <strong style="color:var(--gold)">Total goal: $1,378!</strong></div></div>
+    </div>
+
+    <!-- ANNUAL -->
+    <div class="pg" id="pg-annual">
+      <div class="sech">Annual <em>Report</em></div><div class="secsub">Full-year projections &amp; milestones</div>
+      <div class="sgrid">
+        <div class="scard cg"><div class="sico">📈</div><div class="slbl">Annual Income</div><div class="sval" id="anInc" style="color:var(--green)">₹0</div></div>
+        <div class="scard cr"><div class="sico">📉</div><div class="slbl">Annual Expenses</div><div class="sval" id="anExp" style="color:var(--red)">₹0</div></div>
+        <div class="scard cy"><div class="sico">🏦</div><div class="slbl">Annual Savings</div><div class="sval" id="anSav" style="color:var(--gold)">₹0</div></div>
+        <div class="scard cb"><div class="sico">💎</div><div class="slbl">Annual Net</div><div class="sval" id="anNet" style="color: var(--green);">₹0</div></div>
+      </div>
+      <div class="card"><div class="chd">Monthly Trend</div><div class="chwrap" id="annChart"><div class="chcol"><div class="chbar" style="height:58.57142857142858%;background:var(--s3);border:1px solid var(--bd)"></div><div class="chlbl">Jan</div></div><div class="chcol"><div class="chbar" style="height:70.96003381250677%;background:var(--s3);border:1px solid var(--bd)"></div><div class="chlbl">Feb</div></div><div class="chcol"><div class="chbar" style="height:65.19930335199024%;background:var(--s3);border:1px solid var(--bd)"></div><div class="chlbl">Mar</div></div><div class="chcol"><div class="chbar" style="height:49.72872081049176%;background:var(--s3);border:1px solid var(--bd)"></div><div class="chlbl">Apr</div></div><div class="chcol on"><div class="chbar" style="height:47.2127258550266%;background:var(--gold);border:1px solid var(--gold)"></div><div class="chlbl">May</div></div><div class="chcol"><div class="chbar" style="height:61.337256989700485%;background:var(--s3);border:1px solid var(--bd)"></div><div class="chlbl">Jun</div></div><div class="chcol"><div class="chbar" style="height:71.4098430119592%;background:var(--s3);border:1px solid var(--bd)"></div><div class="chlbl">Jul</div></div><div class="chcol"><div class="chbar" style="height:62.67412180163452%;background:var(--s3);border:1px solid var(--bd)"></div><div class="chlbl">Aug</div></div><div class="chcol"><div class="chbar" style="height:47.92794539747017%;background:var(--s3);border:1px solid var(--bd)"></div><div class="chlbl">Sep</div></div><div class="chcol"><div class="chbar" style="height:48.77449677818387%;background:var(--s3);border:1px solid var(--bd)"></div><div class="chlbl">Oct</div></div><div class="chcol"><div class="chbar" style="height:63.97357618777109%;background:var(--s3);border:1px solid var(--bd)"></div><div class="chlbl">Nov</div></div><div class="chcol"><div class="chbar" style="height:71.25849668353074%;background:var(--s3);border:1px solid var(--bd)"></div><div class="chlbl">Dec</div></div></div></div>
+      <div class="card"><div class="chd">50/30/20 Targets</div>
+        <div class="lrow"><span class="lrowlbl">🏠 Needs (50%)</span><span class="lrowval" id="r50">₹0</span></div>
+        <div class="lrow"><span class="lrowlbl">🎉 Wants (30%)</span><span class="lrowval" id="r30">₹0</span></div>
+        <div class="lrow" style="border-bottom:none"><span class="lrowlbl">💰 Savings (20%)</span><span class="lrowval" id="r20">₹0</span></div>
+      </div>
+      <div class="card"><div class="chd">Emergency Fund Milestones</div>
+        <div class="lrow" id="ms1" style="color: var(--green);"><span>✅ 1-month fund ✓</span><span style="font-weight:700;color:var(--green)">₹0</span></div>
+        <div class="lrow" id="ms2" style="color: var(--green);"><span>✅ 3-month fund ✓</span><span style="font-weight:700;color:var(--green)">₹0</span></div>
+        <div class="lrow" style="border-bottom: medium; color: var(--green);" id="ms3"><span>✅ 6-month fund ✓</span><span style="font-weight:700;color:var(--green)">₹0</span></div>
+      </div>
+      <div class="card"><div class="chd">Compound Growth (5%/yr)</div>
+        <div class="lrow"><span class="lrowlbl">1 Year</span><span class="lrowval" id="cg1" style="color:var(--green)">₹0</span></div>
+        <div class="lrow"><span class="lrowlbl">5 Years</span><span class="lrowval" id="cg5" style="color:var(--gold)">₹0</span></div>
+        <div class="lrow" style="border-bottom:none"><span class="lrowlbl">10 Years</span><span class="lrowval" id="cg10" style="color:var(--blue)">₹0</span></div>
+      </div>
+    </div>
+
+  </div><!-- end scroll -->
+
+  <!-- BOTTOM NAV -->
+  <nav class="bnav">
+    <div class="ni on" id="nav-dashboard" onclick="goPage('dashboard',this)"><div class="ico">📊</div><div class="nlbl">Home</div><div class="npip"></div></div>
+    <div class="ni" id="nav-budget" onclick="goPage('budget',this)"><div class="ico">💰</div><div class="nlbl">Budget</div><div class="npip"></div></div>
+    <div class="ni" id="nav-goals" onclick="goPage('goals',this)"><div class="ico">🎯</div><div class="nlbl">Goals</div><div class="npip"></div></div>
+    <div class="ni" id="nav-debt" onclick="goPage('debt',this)"><div class="ico">💳</div><div class="nlbl">Debt</div><div class="npip"></div></div>
+    <div class="ni" id="nav-more" onclick="openMore()"><div class="ico">⋯</div><div class="nlbl">More</div><div class="npip"></div></div>
+  </nav>
+</div>
+
+<script>
+// ── STATE ──
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+let activeMonth=new Date().getMonth(), CUR='$', userName='', annGoal=0, theme='dark', moreActive=null;
+const CATS=[
+  {n:'Housing/Rent',i:'🏠',c:'#D4A853',t:'needs'},{n:'Groceries',i:'🛒',c:'#2ECC8F',t:'needs'},
+  {n:'Utilities',i:'💡',c:'#4EAEE8',t:'needs'},{n:'Insurance',i:'🛡️',c:'#7BAFD4',t:'needs'},
+  {n:'Transport',i:'🚗',c:'#6A8FC2',t:'needs'},{n:'Healthcare',i:'💊',c:'#E8526A',t:'needs'},
+  {n:'Dining Out',i:'🍽️',c:'#F0C97A',t:'wants'},{n:'Entertainment',i:'🎬',c:'#A47CE8',t:'wants'},
+  {n:'Shopping',i:'🛍️',c:'#F08080',t:'wants'},{n:'Subscriptions',i:'📱',c:'#80CBC4',t:'wants'},
+  {n:'Education',i:'📚',c:'#CE93D8',t:'wants'},{n:'Miscellaneous',i:'📦',c:'#BCAAA4',t:'wants'},
+];
+let customCats=[];
+let goals=[
+  {e:'🏖️',n:'Vacation Fund',  tgt:3000, sv:800,  c:'#F0C97A',d:'2025-12-31'},
+  {e:'🚨',n:'Emergency Fund', tgt:10000,sv:3200, c:'#2ECC8F',d:'2026-06-01'},
+  {e:'💻',n:'New Laptop',     tgt:2000, sv:500,  c:'#4EAEE8',d:'2025-09-01'},
+];
+let debts=[
+  {n:'Credit Card', t:'credit',  b:3200, o:5000, p:200,r:19.9},
+  {n:'Student Loan',t:'student', b:18000,o:25000,p:350,r:5.5},
+];
+let nw={cash:[{n:'Checking',v:2400},{n:'Savings',v:8500}],invest:[{n:'401k',v:22000},{n:'Brokerage',v:5500}],prop:[{n:'Car',v:12000}],debts:[{n:'Credit Card',v:3200},{n:'Student Loan',v:18000}]};
+let bills=[{n:'Rent',d:1,a:1200,f:'monthly',p:false},{n:'Electric',d:5,a:85,f:'monthly',p:false},{n:'Netflix',d:12,a:16,f:'monthly',p:true},{n:'Internet',d:15,a:60,f:'monthly',p:false}];
+let streams=[{e:'💼',n:'Main Salary',t:'active',m:0,a:0},{e:'💻',n:'Freelance',t:'active',m:0,a:0},{e:'📦',n:'Dividends',t:'passive',m:0,a:0}];
+let chalDone=new Set();
+const THEMES=[{id:'dark',bg:'linear-gradient(135deg,#0D1117,#D4A853)'},{id:'light',bg:'linear-gradient(135deg,#F0EBE0,#C8A97E)'},{id:'ocean',bg:'linear-gradient(135deg,#06111F,#00C4E8)'},{id:'forest',bg:'linear-gradient(135deg,#071410,#6DC882)'},{id:'rose',bg:'linear-gradient(135deg,#170D12,#E891A8)'}];
+const MORE_PAGES=[{id:'networth',i:'💎',l:'Net Worth',s:'Assets & liabilities'},{id:'bills',i:'📅',l:'Bill Calendar',s:'Due date tracker'},{id:'income',i:'📈',l:'Income Streams',s:'All income sources'},{id:'tax',i:'🧾',l:'Tax Estimator',s:'US Federal 2025'},{id:'challenge',i:'🔥',l:'52-Wk Challenge',s:'Save $1,378/year'},{id:'annual',i:'📉',l:'Annual Report',s:'Year projections'}];
+
+// ── HELPERS ──
+const $=id=>document.getElementById(id);
+function setT(id,v){const e=$(id);if(e)e.textContent=v;}
+function setBar(id,pct,col){const e=$(id);if(!e)return;e.style.width=Math.min(pct,100)+'%';if(col)e.style.background=col;}
+function gn(id){return parseFloat($(id)&&$(id).value)||0;}
+function fmt(n){return CUR+Math.abs(n||0).toLocaleString('en-US',{maximumFractionDigits:0});}
+function fmtD(n){return CUR+(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function getInc(){return gn('income')+gn('income2')+gn('income3');}
+function getSav(){return gn('sav1')+gn('sav2')+gn('sav3');}
+function getExps(){return Array.from(document.querySelectorAll('.cinp')).map(e=>parseFloat(e.value)||0);}
+function totExp(){return getExps().reduce((s,v)=>s+v,0);}
+
+// ── SPLASH ──
+let splashTheme='dark';
+function pickT(el,t){document.querySelectorAll('.tc').forEach(x=>x.classList.remove('on'));el.classList.add('on');splashTheme=t;document.documentElement.setAttribute('data-theme',t);}
+function enterApp(){
+  userName=$('spName').value.trim()||'Friend';
+  CUR=$('spCur').value;
+  annGoal=parseFloat($('spGoal').value)||0;
+  theme=splashTheme;
+  $('splash').classList.add('hide');
+  $('app').classList.add('show');
+  $('setName').value=userName;
+  $('setCur').value=CUR;
+  $('setGoal').value=annGoal||'';
+  applySets();
+  initAll();
+}
+
+// ── SETTINGS ──
+function openSets(){buildThGrid();$('setOvlay').classList.add('on');}
+function closeSets(){$('setOvlay').classList.remove('on');}
+function buildThGrid(){
+  $('thGrid').innerHTML=THEMES.map(t=>`<div class="ts${t.id===theme?' on':''}" style="background:${t.bg}" onclick="setTheme('${t.id}',this)"></div>`).join('');
+}
+function setTheme(t,el){
+  theme=t;
+  document.documentElement.setAttribute('data-theme',t);
+  document.querySelectorAll('.ts').forEach(x=>x.classList.remove('on'));
+  if(el)el.classList.add('on');
+}
+function applySets(){
+  const n=$('setName')&&$('setName').value;if(n)userName=n;
+  const c=$('setCur')&&$('setCur').value;if(c)CUR=c;
+  const ag=parseFloat($('setGoal')&&$('setGoal').value)||0;annGoal=ag;
+  const av=$('tbAvatar');if(av)av.textContent=(userName||'P')[0].toUpperCase();
+  setT('tbSub',MONTHS[activeMonth]+' 2025');
+  if($('setGoalSym'))$('setGoalSym').textContent=CUR;
+  document.querySelectorAll('.isym').forEach(el=>el.textContent=CUR);
+  update();
+}
+
+// ── MORE ──
+function openMore(){
+  $('moreGrid').innerHTML=MORE_PAGES.map(p=>`<div class="mitem${moreActive===p.id?' cur':''}" onclick="goFromMore('${p.id}')"><div class="mico">${p.i}</div><div class="mlbl">${p.l}</div><div class="msub">${p.s}</div></div>`).join('');
+  $('moreOvlay').classList.add('on');
+}
+function closeMore(){$('moreOvlay').classList.remove('on');}
+function goFromMore(id){closeMore();moreActive=id;goPage(id,$('nav-more'));}
+
+// ── MONTH STRIP ──
+function initMonthStrip(){
+  const ms=$('mstrip');ms.innerHTML='';
+  MONTHS.forEach((m,i)=>{
+    const b=document.createElement('button');
+    b.className='mo'+(i===activeMonth?' on':'');
+    b.textContent=m;
+    b.onclick=()=>{activeMonth=i;document.querySelectorAll('.mo').forEach((x,j)=>x.classList.toggle('on',j===i));setT('tbSub',MONTHS[i]+' 2025');update();};
+    ms.appendChild(b);
+  });
+  ms.children[activeMonth]&&ms.children[activeMonth].scrollIntoView({inline:'center',block:'nearest'});
+}
+
+// ── INIT ──
+function initAll(){
+  initMonthStrip();initCatList();initChallenge();
+  renderGoals();renderDebts();renderNW();renderBills();renderStreams();
+  update();calcTax();
+}
+
+// ── MAIN UPDATE ──
+function update(){
+  const inc=getInc(),exp=totExp(),sav=getSav(),net=inc-exp-sav;
+  const spP=inc>0?Math.min(exp/inc*100,100):0;
+  const svP=inc>0?Math.min(sav/inc*100,100):0;
+  // Hero
+  setT('dMonthLbl',MONTHS[activeMonth]+' · Monthly Overview');
+  setT('dIncome',fmt(inc));setT('dExp',fmt(exp));setT('dSav',fmt(sav));
+  const dn=$('dNet');if(dn){dn.textContent=fmt(net);dn.style.color=net>=0?'var(--green)':'var(--red)';}
+  setT('budSub',MONTHS[activeMonth]+' 2025 · Track income & expenses');
+  // Budget summary
+  const bs=$('budSum');
+  if(bs)bs.innerHTML=[{l:'Total Income',v:fmtD(inc),c:'var(--green)'},{l:'Total Expenses',v:fmtD(exp),c:'var(--red)'},{l:'Total Savings',v:fmtD(sav),c:'var(--gold)'},{l:'Net Remaining',v:fmtD(net),c:net>=0?'var(--green)':'var(--red)'}].map(r=>`<div class="lrow"><span class="lrowlbl">${r.l}</span><span class="lrowval" style="color:${r.c}">${r.v}</span></div>`).join('');
+  setT('totExpLbl',fmt(exp)+' total');
+  // Cat mini bars
+  const exps=getExps();
+  exps.forEach((v,i)=>{const f=$('cmf-'+i);if(f)f.style.width=Math.min(inc>0?v/inc*100:0,100)+'%';});
+  // Progress bars
+  const spCol=spP>90?'var(--red)':spP>70?'var(--ora)':'var(--green)';
+  setBar('pfSpend',spP,spCol);setT('prSpend',spP.toFixed(1)+'%');if($('prSpend'))$('prSpend').style.color=spCol;
+  setBar('pfSave',svP,'var(--gold)');setT('prSave',svP.toFixed(1)+'%');
+  const all=[...CATS,...customCats];let needs=0,wants=0;
+  exps.forEach((v,i)=>{if(all[i])all[i].t==='needs'?needs+=v:wants+=v;});
+  const nP=inc>0?needs/inc*100:0,wP=inc>0?wants/inc*100:0;
+  setBar('pfNeeds',nP,'var(--blue)');setT('prNeeds',nP.toFixed(1)+'%');
+  setBar('pfWants',wP,'var(--pur)');setT('prWants',wP.toFixed(1)+'%');
+  updateDonut(exps,all,inc,spP);
+  updateHealth(svP,spP,inc);
+  updateDGoals();updateDBills();
+  updateAnnual(inc,exp,sav,net);
+}
+
+// ── DONUT ──
+function updateDonut(exps,cats,inc,spP){
+  const svg=$('donutSvg');if(!svg)return;
+  const R=60,cx=75,cy=75,sw=18,circ=2*Math.PI*R;
+  const total=exps.reduce((s,v)=>s+v,0)||1;
+  const items=cats.map((c,i)=>({...c,val:exps[i]||0})).filter(c=>c.val>0).slice(0,7);
+  svg.innerHTML=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--s3)" stroke-width="${sw}"/>`;
+  let off=0;
+  items.forEach(item=>{
+    const d=circ*(item.val/total),el=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    el.setAttribute('cx',cx);el.setAttribute('cy',cy);el.setAttribute('r',R);
+    el.setAttribute('fill','none');el.setAttribute('stroke',item.c||item.color);
+    el.setAttribute('stroke-width',sw);el.setAttribute('stroke-dasharray',d+' '+(circ-d));
+    el.setAttribute('stroke-dashoffset',-off);svg.appendChild(el);off+=d;
+  });
+  setT('dlpct',spP.toFixed(0)+'%');
+  setT('donutTotal',fmt(exps.reduce((s,v)=>s+v,0))+' spent');
+  const leg=$('legList');
+  if(leg)leg.innerHTML=items.slice(0,5).map(it=>`<div class="legrow"><div class="ld" style="background:${it.c||it.color}"></div><div class="ln">${it.i||it.icon} ${it.n||it.name}</div><div class="lv">${fmt(it.val)}</div></div>`).join('');
+}
+
+// ── HEALTH ──
+function updateHealth(svP,spP,inc){
+  const ring=$('hring'),gr=$('hgrade'),ti=$('htitle'),su=$('hsub'),tp=$('htips');
+  if(!ring)return;
+  let g='—',col='var(--tx3)',t='Enter your data',s='Add income & expenses to score',ta=[];
+  if(inc>0){
+    if(svP>=20&&spP<75){g='A+';col='var(--green)';t='Outstanding!';s='Top tier saver — building real wealth';ta=['Consider maxing retirement accounts.',"You're ahead of 90% of people."];}
+    else if(svP>=15){g='A';col='var(--green)';t='Excellent!';s='Great savings habit — keep it going';ta=['Push savings above 20%.','Review investment allocations.'];}
+    else if(svP>=10){g='B';col='var(--gold)';t='Good progress';s='On track — aim for 20% savings rate';ta=['Cut 1-2 want expenses this month.','Automate your savings transfers.'];}
+    else if(svP>=5){g='C';col='var(--ora)';t='Needs work';s='Below the recommended savings rate';ta=['Review dining and shopping spend.','Set a monthly savings target.'];}
+    else{g='D';col='var(--red)';t='Take action now';s='Expenses too high relative to income';ta=['List every expense and cut the bottom 3.','Start with just 5% savings this month.'];}
+  }
+  ring.style.borderColor=col;gr.textContent=g;
+  if(ti)ti.textContent=t;if(su)su.textContent=s;
+  if(tp)tp.innerHTML=ta.map(x=>`<div class="tiprow"><span style="font-size:14px;flex-shrink:0">💡</span>${x}</div>`).join('');
+}
+
+// ── CAT LIST ──
+function initCatList(){
+  const list=$('catList');list.innerHTML='';
+  [...CATS,...customCats].forEach((c,i)=>{
+    const row=document.createElement('div');row.className='crow';
+    row.innerHTML=`<div class="cico">${c.i||c.icon}</div><div class="cbody"><div class="cnm">${c.n||c.name}</div><div class="ctp">${c.t||c.type==='needs'?'Need':'Want'}</div><div class="cmtrack"><div class="cmfill" id="cmf-${i}" style="background:${c.c||c.color}"></div></div></div><input class="cinp" type="number" inputmode="decimal" placeholder="0" oninput="update()" style="color:${c.c||c.color}"/>`;
+    list.appendChild(row);
+  });
+}
+function addCat(){
+  const nm=$('newCatNm').value.trim(),ic=$('newCatIc').value.trim()||'📌';
+  if(!nm)return;
+  const cols=['#FF8A65','#A1887F','#90A4AE','#80DEEA','#FFD54F','#AED581'];
+  customCats.push({n:nm,i:ic,c:cols[customCats.length%cols.length],t:'wants'});
+  $('newCatNm').value='';$('newCatIc').value='';
+  initCatList();update();
+}
+
+// ── GOALS ──
+function renderGoals(){
+  const list=$('goalsList');list.innerHTML='';
+  let ts=0,tt=0;
+  goals.forEach((g,i)=>{
+    ts+=g.sv;tt+=g.tgt;
+    const pct=Math.min(g.sv/g.tgt*100,100),rem=Math.max(g.tgt-g.sv,0);
+    const due=g.d?new Date(g.d):null,today=new Date();
+    const days=due?Math.ceil((due-today)/864e5):null;
+    const moN=days&&days>0?Math.ceil(rem/(days/30)):null;
+    const div=document.createElement('div');div.className='gcard';
+    div.innerHTML=`<div class="gtop"><input class="gemoji" value="${g.e}" maxlength="2" oninput="goals[${i}].e=this.value"/><input class="gname" value="${g.n}" oninput="goals[${i}].n=this.value"/><div class="gbadge" style="background:${g.c}22;color:${g.c}">${pct.toFixed(0)}%</div><button class="delbtn" onclick="goals.splice(${i},1);renderGoals()">✕</button></div><div class="gtrack"><div class="gfill" style="width:${pct}%;background:${g.c}"></div></div><div class="gnums"><div class="gf"><label>Saved</label><input type="number" inputmode="decimal" style="color:var(--green)" value="${g.sv}" oninput="goals[${i}].sv=parseFloat(this.value)||0;renderGoals();updateDGoals()"/></div><div class="gf"><label>Target</label><input type="number" inputmode="decimal" style="color:var(--red)" value="${g.tgt}" oninput="goals[${i}].tgt=parseFloat(this.value)||0;renderGoals()"/></div></div><input class="gdate" type="date" value="${g.d||''}" oninput="goals[${i}].d=this.value;renderGoals()"/><div class="ghint">${moN?'💡 Save ~'+fmt(moN)+'/mo to reach goal in '+days+' days':fmt(rem)+' remaining to reach target'}</div>`;
+    list.appendChild(div);
+  });
+  setT('gCnt',goals.length);setT('gSaved',fmt(ts));updateDGoals();
+}
+function addGoal(){const cols=['#F0C97A','#2ECC8F','#4EAEE8','#A47CE8','#F08080','#80CBC4'];goals.push({e:'🎯',n:'New Goal',tgt:1000,sv:0,c:cols[goals.length%cols.length],d:''});renderGoals();}
+function updateDGoals(){
+  const dg=$('dGoals'),gc=$('dGoalCtr');
+  if(gc)gc.textContent=goals.length;if(!dg)return;
+  if(!goals.length){dg.innerHTML='<div style="color:var(--tx3);font-size:12px;text-align:center;padding:12px">No goals yet</div>';return;}
+  dg.innerHTML=goals.slice(0,3).map(g=>{const pct=Math.min(g.sv/g.tgt*100,100).toFixed(0);return `<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span>${g.e} ${g.n}</span><span style="color:${g.c};font-weight:700">${pct}%</span></div><div class="pbt"><div class="pbf" style="width:${pct}%;background:${g.c}"></div></div></div>`;}).join('');
+}
+
+// ── DEBT ──
+function renderDebts(){
+  const list=$('debtList');list.innerHTML='';
+  let tot=0,paid=0,mo=0;
+  debts.forEach((d,i)=>{
+    tot+=d.b;paid+=Math.max(0,d.o-d.b);mo+=d.p;
+    const pct=d.o>0?Math.min((d.o-d.b)/d.o*100,100):0;
+    const moL=d.p>0?Math.ceil(d.b/d.p):null;
+    const div=document.createElement('div');div.className='dcard';
+    div.innerHTML=`<div class="dhead"><input class="dname" value="${d.n}" oninput="debts[${i}].n=this.value"/><select class="dtsel" onchange="debts[${i}].t=this.value"><option value="credit"${d.t==='credit'?' selected':''}>Credit</option><option value="student"${d.t==='student'?' selected':''}>Student</option><option value="auto"${d.t==='auto'?' selected':''}>Auto</option><option value="mortgage"${d.t==='mortgage'?' selected':''}>Mortgage</option><option value="other"${d.t==='other'?' selected':''}>Other</option></select><button class="delbtn" onclick="debts.splice(${i},1);renderDebts()">✕</button></div><div class="dfields"><div class="dfield"><label>Balance</label><input type="number" inputmode="decimal" value="${d.b}" oninput="debts[${i}].b=parseFloat(this.value)||0;renderDebts()" style="color:var(--red)"/></div><div class="dfield"><label>Original</label><input type="number" inputmode="decimal" value="${d.o}" oninput="debts[${i}].o=parseFloat(this.value)||0;renderDebts()"/></div><div class="dfield"><label>Payment/mo</label><input type="number" inputmode="decimal" value="${d.p}" oninput="debts[${i}].p=parseFloat(this.value)||0;renderDebts()" style="color:var(--gold)"/></div><div class="dfield"><label>Rate APR%</label><input type="number" inputmode="decimal" step="0.1" value="${d.r}" oninput="debts[${i}].r=parseFloat(this.value)||0;renderDebts()" style="color:var(--ora)"/></div></div><div class="dbt"><div class="dbf" style="width:${pct}%"></div></div><div class="dmeta"><span>${pct.toFixed(0)}% paid</span>${moL?'<span>~'+moL+' pmts left</span>':''}<span>${d.r}% APR</span></div>`;
+    list.appendChild(div);
+  });
+  setT('dtTot',fmt(tot));setT('dtPaid',fmt(paid));setT('dtMo',fmt(mo));
+  const tp=tot+paid;setT('dtPct',tp>0?((paid/tp)*100).toFixed(0)+'%':'0%');
+}
+function addDebt(){debts.push({n:'New Debt',t:'credit',b:0,o:0,p:0,r:15});renderDebts();}
+
+// ── NET WORTH ──
+function renderNW(){
+  const secs={cash:'nwCash',invest:'nwInvest',prop:'nwProp',debts:'nwDebts'};
+  let assets=0,liabs=0;
+  Object.entries(secs).forEach(([key,id])=>{
+    const wrap=$(id);if(!wrap)return;wrap.innerHTML='';
+    nw[key].forEach((row,i)=>{
+      const v=parseFloat(row.v)||0;key==='debts'?liabs+=v:assets+=v;
+      const d=document.createElement('div');d.className='nwrow';
+      d.innerHTML=`<input class="nwname" placeholder="Name" value="${row.n}" oninput="nw['${key}'][${i}].n=this.value"/><input class="nwval" type="number" inputmode="decimal" placeholder="0" value="${row.v||''}" oninput="nw['${key}'][${i}].v=this.value;renderNW()" style="color:${key==='debts'?'var(--red)':'var(--green)'}"/><button class="delbtn" onclick="nw['${key}'].splice(${i},1);renderNW()">✕</button>`;
+      wrap.appendChild(d);
+    });
+  });
+  const net=assets-liabs;
+  setT('nwATot',fmt(assets));setT('nwLTot',fmt(liabs));
+  const ne=$('nwNet');if(ne){ne.textContent=(net<0?'-':'')+fmt(Math.abs(net));ne.style.color=net>=0?'var(--gold)':'var(--red)';}
+  const ratio=assets>0?Math.min(liabs/assets*100,100):0;
+  setT('nwRatio',ratio.toFixed(0)+'%');setBar('nwRatioBar',ratio,'var(--red)');
+}
+function addNw(key){nw[key].push({n:'',v:''});renderNW();}
+
+// ── BILLS ──
+function renderBills(){
+  const list=$('billList');if(!list)return;
+  list.innerHTML='';let tot=0,pd=0;
+  bills.forEach((b,i)=>{
+    const mo=b.f==='monthly'?b.a:b.f==='annual'?b.a/12:b.a/4;
+    tot+=mo;if(b.p)pd+=mo;
+    const div=document.createElement('div');div.className='brow';
+    div.innerHTML=`<div class="bday">${b.d}</div><div class="bbody"><input class="bname" value="${b.n}" oninput="bills[${i}].n=this.value"/><select class="bfsel" onchange="bills[${i}].f=this.value;renderBills()"><option value="monthly"${b.f==='monthly'?' selected':''}>Monthly</option><option value="quarterly"${b.f==='quarterly'?' selected':''}>Quarterly</option><option value="annual"${b.f==='annual'?' selected':''}>Annual</option></select></div><div class="bright"><input class="bamt" type="number" inputmode="decimal" value="${b.a}" oninput="bills[${i}].a=parseFloat(this.value)||0;renderBills()"/><input class="bchk" type="checkbox"${b.p?' checked':''} onchange="bills[${i}].p=this.checked;renderBills()"/></div><button class="delbtn" style="margin-left:4px" onclick="bills.splice(${i},1);renderBills()">✕</button>`;
+    list.appendChild(div);
+  });
+  setT('billTot',fmtD(tot));setT('billPaid',fmtD(pd));updateDBills();
+}
+function addBill(){bills.push({n:'New Bill',d:1,a:0,f:'monthly',p:false});renderBills();}
+function updateDBills(){
+  const db=$('dBills'),dc=$('dBillsCtr');
+  const tot=bills.reduce((s,b)=>{return s+(b.f==='monthly'?b.a:b.f==='annual'?b.a/12:b.a/4);},0);
+  if(dc)dc.textContent=fmtD(tot)+'/mo';
+  if(!db)return;
+  if(!bills.length){db.innerHTML='<div style="color:var(--tx3);font-size:12px;text-align:center;padding:12px">No bills added</div>';return;}
+  db.innerHTML=bills.slice(0,4).map(b=>`<div class="lrow"><span style="color:${b.p?'var(--green)':'var(--tx2)'}">📅 Day ${b.d} · ${b.n}${b.p?' ✓':''}</span><span style="color:var(--gold);font-weight:700">${fmt(b.a)}</span></div>`).join('');
+}
+
+// ── STREAMS ──
+function renderStreams(){
+  const list=$('streamList');if(!list)return;list.innerHTML='';
+  let active=0,passive=0;
+  streams.forEach((s,i)=>{
+    const mo=parseFloat(s.m)||0;s.t==='active'?active+=mo:passive+=mo;
+    const div=document.createElement('div');div.className='stcard';
+    div.innerHTML=`<div class="sthead"><input class="stemoji" value="${s.e}" maxlength="2" oninput="streams[${i}].e=this.value;renderStreams()"/><input class="stname" value="${s.n}" oninput="streams[${i}].n=this.value"/><select class="stsel" onchange="streams[${i}].t=this.value;renderStreams()"><option value="active"${s.t==='active'?' selected':''}>Active</option><option value="passive"${s.t==='passive'?' selected':''}>Passive</option></select><button class="delbtn" onclick="streams.splice(${i},1);renderStreams()">✕</button></div><div class="stfields"><div class="stfield"><label>Monthly</label><input type="number" inputmode="decimal" value="${s.m||''}" placeholder="0" oninput="streams[${i}].m=this.value;renderStreams()" style="color:var(--green)"/></div><div class="stfield"><label>Annual</label><input type="number" inputmode="decimal" value="${s.a||''}" placeholder="0" oninput="streams[${i}].a=this.value" style="color:var(--gold)"/></div></div>`;
+    list.appendChild(div);
+  });
+  setT('isActive',fmt(active));setT('isPassive',fmt(passive));
+}
+function addStream(){streams.push({e:'💡',n:'New Source',t:'passive',m:0,a:0});renderStreams();}
+
+// ── TAX ──
+function calcTax(){
+  const gross=gn('taxInc'),status=$('taxStatus')&&$('taxStatus').value||'single';
+  const pretax=gn('taxPretax'),other=gn('taxOther');
+  const card=$('taxResult');if(!card)return;
+  if(!gross){card.innerHTML='<div style="color:var(--tx3);font-size:12px;text-align:center;padding:20px">Enter income above to see estimate</div>';return;}
+  const std={single:14600,married:29200,head:21900};
+  const agi=Math.max(0,gross-pretax),taxable=Math.max(0,agi-std[status]-other);
+  const bkts=status==='married'?[[23200,.10],[94300,.12],[201050,.22],[383900,.24],[487450,.32],[731200,.35],[Infinity,.37]]:[[11600,.10],[47150,.12],[100525,.22],[191950,.24],[243725,.32],[609350,.35],[Infinity,.37]];
+  let tax=0,prev=0;
+  bkts.forEach(([cap,rate])=>{const c=Math.min(taxable,cap)-prev;if(c>0)tax+=c*rate;prev=cap;});
+  const fica=Math.min(gross,160200)*.0765,eff=gross>0?tax/gross*100:0,takeHome=gross-tax-fica-pretax;
+  card.innerHTML=`<div class="chd">Tax Breakdown</div><div class="txrow"><span>Gross Income</span><span class="tv" style="color:var(--green)">${fmt(gross)}</span></div><div class="txrow"><span>Pre-tax Deductions</span><span class="tv" style="color:var(--tx3)">-${fmt(pretax)}</span></div><div class="txrow"><span>Adjusted Gross Income</span><span class="tv">${fmt(agi)}</span></div><div class="txrow"><span>Standard Deduction</span><span class="tv" style="color:var(--tx3)">-${fmt(std[status])}</span></div><div class="txrow"><span>Taxable Income</span><span class="tv">${fmt(taxable)}</span></div><div class="txrow"><span>Federal Tax</span><span class="tv" style="color:var(--red)">-${fmt(tax)}</span></div><div class="txrow"><span>FICA (SS+Medicare)</span><span class="tv" style="color:var(--red)">-${fmt(fica)}</span></div><div class="txrow"><span>Effective Rate</span><span class="tv" style="color:var(--ora)">${eff.toFixed(1)}%</span></div><div class="txhl"><div class="txhl-lbl">Est. Annual Take-Home</div><div class="txhl-val">${fmt(takeHome)}</div></div><div class="txrow" style="margin-top:10px;border-top:1px solid var(--bd)"><span>Monthly Take-Home</span><span class="tv" style="color:var(--green)">${fmt(takeHome/12)}</span></div>`;
+}
+
+// ── CHALLENGE ──
+function initChallenge(){
+  const g=$('chGrid');if(!g)return;g.innerHTML='';
+  for(let w=1;w<=52;w++){
+    const d=document.createElement('div');d.className='chcell'+(chalDone.has(w)?' done':'');
+    d.innerHTML=`<div class="cw">${w}</div><div class="ca">${CUR}${w}</div>`;
+    d.onclick=(()=>{const ww=w;return()=>{chalDone.has(ww)?chalDone.delete(ww):chalDone.add(ww);d.classList.toggle('done');updateChal();}})();
+    g.appendChild(d);
+  }
+  updateChal();
+}
+function updateChal(){
+  let t=0;chalDone.forEach(w=>t+=w);
+  const pct=((chalDone.size/52)*100).toFixed(0);
+  setT('chSaved',fmt(t));setT('chWeeks',chalDone.size+'/52');
+  setT('chPct',pct+'%');setBar('chBar',pct,'var(--gold)');
+}
+
+// ── ANNUAL ──
+function updateAnnual(inc,exp,sav,net){
+  setT('anInc',fmt(inc*12));setT('anExp',fmt(exp*12));setT('anSav',fmt(sav*12));
+  const ae=$('anNet');if(ae){ae.textContent=fmt(net*12);ae.style.color=net>=0?'var(--green)':'var(--red)';}
+  setT('r50',fmt(inc*12*.5));setT('r30',fmt(inc*12*.3));setT('r20',fmt(inc*12*.2));
+  const ann=sav*12;
+  [['ms1',1],['ms2',3],['ms3',6]].forEach(([id,m])=>{
+    const t=inc*m,done=ann>=t,el=$(id);
+    if(el){el.style.color=done?'var(--green)':'var(--tx3)';el.innerHTML=`<span>${done?'✅':'🎯'} ${m}-month fund${done?' ✓':''}</span><span style="font-weight:700;color:${done?'var(--green)':'var(--tx3)'}">${fmt(t)}</span>`;}
+  });
+  setT('cg1',fmt(ann));setT('cg5',fmt(ann*((Math.pow(1.05,5)-1)/.05)));setT('cg10',fmt(ann*((Math.pow(1.05,10)-1)/.05)));
+  renderAnnChart(exp);
+}
+function renderAnnChart(base){
+  const chart=$('annChart');if(!chart)return;chart.innerHTML='';
+  const b=base||2000;
+  MONTHS.forEach((m,i)=>{
+    const v=b*(0.82+Math.sin(i*1.3)*.18),h=Math.max(5,(v/(b*1.4))*100);
+    const col=document.createElement('div');col.className='chcol'+(i===activeMonth?' on':'');
+    col.innerHTML=`<div class="chbar" style="height:${h}%;background:${i===activeMonth?'var(--gold)':'var(--s3)'};border:1px solid ${i===activeMonth?'var(--gold)':'var(--bd)'}"></div><div class="chlbl">${m}</div>`;
+    chart.appendChild(col);
+  });
+}
+
+// ── NAVIGATION ──
+function goPage(name,el){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('on'));
+  const pg=$('pg-'+name);if(pg){pg.classList.add('on');document.querySelector('.scroll').scrollTo(0,0);}
+  if(el)el.classList.add('on');
+  const titles={dashboard:'ProBudget',budget:'Monthly Budget',goals:'Savings Goals',debt:'Debt Tracker',networth:'Net Worth',bills:'Bill Calendar',income:'Income Streams',tax:'Tax Estimator',challenge:'52-Wk Challenge',annual:'Annual Report'};
+  $('tbTitle').innerHTML=name==='dashboard'?'Pro<em>Budget</em>':(titles[name]||'ProBudget');
+  if(name==='annual')renderAnnChart(totExp());
+}
+</script>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+</body></html>
